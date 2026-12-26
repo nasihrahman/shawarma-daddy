@@ -1,0 +1,21 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.notfound {
+  padding: 20vh 6vw;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.notfound h1 {
+  color: var(--red);
+  font-size: clamp(3rem,8vw,5rem);
+}

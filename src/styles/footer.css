@@ -1,0 +1,33 @@
+footer {
+  background: var(--yellow);
+  color: var(--red);
+  font-weight: 700;
+  text-align: center;
+  padding: 40px 5vw;
+}
+
+.foot-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 12px;
+}
+
+.foot-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.foot-logo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.foot-logo .mark {
+  height: 76px;
+  width: auto;
+}

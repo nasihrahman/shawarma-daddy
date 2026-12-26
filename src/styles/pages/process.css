@@ -1,0 +1,117 @@
+/* Process page */
+
+.proc-page {
+  background: #fff6d6;
+  padding: 64px 6vw 96px;
+}
+
+.proc-head {
+  max-width: 1000px;
+  margin: 0 auto 56px;
+}
+
+.proc-head .kicker {
+  color: var(--red);
+}
+
+.proc-head h1 {
+  color: var(--red);
+  font-size: clamp(3.4rem,9vw,6rem);
+  margin: 10px 0 14px;
+}
+
+.proc-head p:last-child {
+  max-width: 34em;
+}
+
+.proc-page ol {
+  list-style: none;
+  max-width: 1000px;
+  margin: 0 auto 56px;
+  display: grid;
+  gap: 64px;
+}
+
+.proc-page li {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.num {
+  font: 400 clamp(2.4rem,5vw,3.4rem)/1 Norwester,Impact,sans-serif;
+  color: var(--red);
+  letter-spacing: .04em;
+}
+
+.proc-text h2 {
+  font: 400 clamp(1.7rem,3.4vw,2.3rem)/1.05 Norwester,Impact,sans-serif;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin: 4px 0 12px;
+}
+
+.proc-text p {
+  max-width: 30em;
+}
+
+.proc-img {
+  aspect-ratio: 4/3;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.proc-img.yellow {
+  background: var(--yellow);
+}
+
+.proc-img.red {
+  background: var(--red);
+}
+
+.proc-img.blue {
+  background: #2f3469;
+}
+
+.proc-img svg {
+  width: 38%;
+  fill: none;
+  stroke: #fff6d6;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.proc-img.yellow svg {
+  stroke: var(--red);
+}
+
+.proc-img .photo-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.proc-img .cutout {
+  width: 82%;
+  filter: drop-shadow(0 12px 14px rgba(0,0,0,.35));
+}
+
+.proc-page .back {
+  margin: 0 auto;
+}
+
+@media(min-width:861px) {
+  .proc-page li {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .proc-page li.flip .proc-img {
+    order: -1;
+  }
+}

@@ -1,0 +1,118 @@
+/* Locations page */
+
+.loc-hero {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2vw;
+  padding-top: 56px;
+  min-height: 38vh;
+  overflow: hidden;
+  background: radial-gradient(rgba(227,18,31,.2) 2px,transparent 2.3px) 0 0/16px 16px var(--yellow);
+}
+
+.loc-hero img {
+  width: min(46%,440px);
+  height: auto;
+  margin-bottom: -4%;
+  filter: drop-shadow(0 14px 16px rgba(0,0,0,.3));
+}
+
+.loc-page {
+  background: #fff6d6;
+  padding: 56px 6vw 88px;
+}
+
+.loc-page h1 {
+  color: var(--red);
+  font-size: clamp(3.4rem,9vw,6rem);
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.loc-page ul {
+  display: grid;
+  gap: 64px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.loc-img {
+  aspect-ratio: 3/2;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.loc-img.yellow {
+  background: var(--yellow);
+}
+
+.loc-img.red {
+  background: var(--red);
+}
+
+.loc-img.blue {
+  background: #2f3469;
+}
+
+.loc-img img {
+  width: 82%;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+}
+
+.loc h2,.loc-page h2 {
+  font: 400 clamp(1.7rem,3.4vw,2.2rem)/1.05 Norwester,Impact,sans-serif;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-top: 24px;
+  padding-bottom: 12px;
+  border-bottom: 4px solid var(--red);
+}
+
+.loc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+address {
+  font: 400 1.4rem/1.4 Norwester,Impact,sans-serif;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  display: grid;
+}
+
+.map {
+  flex: none;
+  background: var(--red);
+  color: #fff;
+  font: 400 1.5rem/1 Norwester,Impact,sans-serif;
+  text-transform: uppercase;
+  padding: 16px 26px;
+  border-radius: 56px;
+  transition: background .2s;
+}
+
+.map:hover {
+  background: var(--ink);
+}
+
+.tel {
+  display: block;
+  margin-top: 16px;
+  color: var(--red);
+  font: 400 1.7rem/1 Norwester,Impact,sans-serif;
+  letter-spacing: .05em;
+}
+
+.hours {
+  margin-top: 8px;
+  color: #6b4a38;
+  font-size: .95rem;
+}

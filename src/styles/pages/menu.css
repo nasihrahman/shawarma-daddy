@@ -1,0 +1,152 @@
+/* Menu page */
+
+.menu-hero {
+  background: radial-gradient(rgba(255,196,0,.22) 2px,transparent 2.5px) 0 0/14px 14px var(--red);
+  color: #fff;
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  padding: 56px 6vw 0;
+  overflow: hidden;
+}
+
+.menu-hero h1 {
+  font-size: clamp(4rem,12vw,9rem);
+}
+
+.menu-hero p {
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+.eyebrow {
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .85rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-size: .9rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spit {
+  width: min(60%,260px);
+  justify-self: center;
+  margin-bottom: -6px;
+}
+
+.tag {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vertical-align: -4px;
+  margin-left: 8px;
+}
+
+.legend .tag {
+  margin: 0;
+  stroke: var(--yellow);
+}
+
+.tag-spicy {
+  color: var(--red);
+  fill: var(--red);
+}
+
+.tag-veg {
+  color: #2e8b3d;
+}
+
+.tag-best {
+  color: #e8a200;
+  fill: #e8a200;
+}
+
+.menu-page {
+  background: #fff6d6;
+  padding: 64px 6vw 80px;
+}
+
+.cat {
+  max-width: 920px;
+  margin: 0 auto 56px;
+}
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cat-head span {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--red);
+}
+
+.note {
+  color: #6b4a38;
+  margin: 4px 0 24px;
+  font-size: .95rem;
+}
+
+.cat li {
+  margin-bottom: 22px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.name {
+  font: 400 clamp(1.3rem,3vw,1.75rem)/1.1 Norwester,Impact,sans-serif;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.dots {
+  flex: 1;
+  border-bottom: 3px dotted var(--red);
+  opacity: .5;
+  transform: translateY(-5px);
+}
+
+.price {
+  font: 400 clamp(1.3rem,3vw,1.75rem)/1 Norwester,Impact,sans-serif;
+  color: var(--red);
+}
+
+.cat li p {
+  color: #6b4a38;
+  font-size: .95rem;
+}
+
+@media(min-width:861px) {
+  .menu-hero {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .spit {
+    width: 260px;
+  }
+}

@@ -1,0 +1,88 @@
+@font-face {
+  font-family: Norwester;
+  src: url(../assets/norwester.woff2) format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --nav: 96px;
+  --screen: calc(100svh - var(--nav) - env(safe-area-inset-top,0px));
+  --yellow: #ffc400;
+  --red: #e3121f;
+  --ink: #1c0b06;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top,0px) + var(--nav));
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.05rem/1.7 Montserrat,system-ui,sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top,0px);
+  background: #fff;
+  z-index: 10;
+}
+
+h1,h2,.logo {
+  font-family: Norwester,Impact,sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(2.4rem,5vw,4rem);
+  color: var(--red);
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--red);
+  background: #fff;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: clamp(3.2rem,10vw,8rem);
+  color: var(--yellow);
+}
+
+blockquote {
+  font-size: 1.1rem;
+  margin: 20px 0;
+}
