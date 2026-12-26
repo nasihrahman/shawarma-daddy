@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { steps } from '../process'
+import { processVideoEmbedUrl, steps } from '../process'
 
 export default function Process() {
   return (
@@ -9,6 +9,25 @@ export default function Process() {
         <h1>How we make it</h1>
         <p>Six steps, no shortcuts. This is how every Shawarma Daddy shawarma gets made.</p>
       </header>
+      {/* Uncomment after replacing the sample link in src/process.js. */}
+      {/*
+      <div className="proc-video">
+        {processVideoEmbedUrl ? (
+          <iframe
+            src={processVideoEmbedUrl}
+            title="How we make our shawarma at Shawarma Daddy"
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <div className="proc-preview">
+            <p>Behind the scenes</p>
+            <h2>Video coming soon</h2>
+          </div>
+        )}
+      </div>
+      */}
       <ol>
         {steps.map((s, i) => (
           <li key={s.title} className={i % 2 ? 'flip' : ''}>

@@ -3,7 +3,7 @@ nav {
   position: sticky;
   top: env(safe-area-inset-top,0px);
   z-index: 9;
-  background: #fff;
+  background: #fff4f4 ;
   color: var(--red);
   box-shadow: 0 2px 12px rgba(0,0,0,.08);
   display: flex;
