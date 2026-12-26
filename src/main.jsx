@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { Component, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { links, reviews, instagram, classics, special } from './content'
-import chefImg from './assets/chef.webp'
+import chefImg from './assets/chef-marwan.png'
 import logo from './assets/logo.webp'
 import wordmark from './assets/wordmark.webp'
 import Menu from './pages/Menu'
@@ -27,7 +27,10 @@ function Nav({ home }) {
     <nav className={cls}>
       <Link className="logo" to="/"><img className="mark" src={logo} alt="" /><img className="word" src={wordmark} alt="Shawarma Daddy" /></Link>
       <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
-      <ul>{links.map(([label, to, section]) => <li key={label}><Link to={to} state={section ? { scroll: section } : null} onClick={() => setOpen(false)}>{label}</Link></li>)}</ul>
+      <ul>
+        {links.map(([label, to]) => <li key={label}><Link to={to} onClick={() => setOpen(false)}>{label}</Link></li>)}
+        <li><Link className="nav-order" to="/locations" onClick={() => setOpen(false)}>Order Now</Link></li>
+      </ul>
     </nav>
   )
 }

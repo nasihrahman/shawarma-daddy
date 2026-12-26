@@ -1,25 +1,90 @@
-// SAMPLE menu. Replace names, descriptions and prices with the real ones.
+// Shawarma Daddy menu. Prices are in rupees.
+// price: a number, or a string when an item has several sizes (for example '170 / 180 / 335 / 660').
 // tags: 'spicy' | 'veg' | 'best'
 export const menu = [
-  { title: 'Signature Wraps', note: 'Rolled fresh in warm flatbread with garlic sauce and pickles.', items: [
-    { name: 'Classic Chicken Shawarma', desc: 'spit-roasted chicken, garlic toum, pickled cucumber, turnips', price: 149, tags: ['best'] },
-    { name: 'Daddy’s Spicy Wrap', desc: 'chilli-marinated chicken, harissa mayo, jalapeño, onion', price: 169, tags: ['spicy'] },
-    { name: 'Lamb Shawarma', desc: 'slow-roasted lamb, tahini, tomato, parsley, sumac onions', price: 199, tags: [] },
-    { name: 'Falafel Wrap', desc: 'crisp falafel, hummus, salad, tahini', price: 129, tags: ['veg'] },
+  { title: 'Al Daddy’s Specials', note: '', items: [
+    { name: 'Khartoush', desc: 'Sliced chicken and fries mixed with in-house special spicy mayonnaise, rolled in smoked rumali. Adequate for 1 person.', price: 120, tags: [] },
+    { name: 'Mariya Shawarma', desc: 'Flat mozzarella cheese shawarma cut into 6 triangular pieces, French fries, 2 types of mayonnaise and pickle. Adequate for 1 to 2 people.', price: 299, tags: [] },
+    { name: 'Arabic Meal Shawarma', desc: 'Long shawarma cut into 6 pieces, French fries, 2 types of mayonnaise and pickle. Adequate for 1 to 2 people.', price: 249, tags: [] },
+    { name: 'Shami Shawarma', desc: 'Long shawarma cut into 10 pieces stuffed with mozzarella cheese, French fries, 2 types of mayonnaise and pickle. Adequate for 2 to 3 people.', price: 360, tags: [] },
+    { name: 'Sahan Shawarma', desc: 'Flat shawarma loaded with cheddar and mozzarella cheese, cut into 4 pieces, French fries, 2 types of mayonnaise and pickle. Adequate for 2 to 3 people.', price: 380, tags: [] },
+    { name: 'Shawarma Family Pack', desc: 'Long shawarma cut into 15 pieces, along with French fries, 2 types of mayonnaise and pickle. Adequate for 3 to 4 people.', price: 550, tags: [] },
   ]},
-  { title: 'Plates & Bowls', note: 'Served with rice, salad and your choice of sauce.', items: [
-    { name: 'Shawarma Rice Bowl', desc: 'chicken shawarma, saffron rice, grilled veg, garlic sauce', price: 219, tags: ['best'] },
-    { name: 'Mixed Grill Platter', desc: 'chicken and lamb shawarma, hummus, pita, fries', price: 329, tags: [] },
-    { name: 'Hummus & Falafel Plate', desc: 'creamy hummus, six falafel, pickles, warm pita', price: 189, tags: ['veg'] },
+  { title: 'Syrian Magic', note: '', items: [
+    { name: 'Chicken Shawarma Roll', desc: '', price: 120, tags: [] },
+    { name: 'Daddy’s Special Roll', desc: 'Chicken, single cheese, tomato, French fries, special sauce.', price: 170, tags: [] },
+    { name: 'Jumbo Daddy Roll', desc: 'Double cheese.', price: 220, tags: [] },
+    { name: 'Daddy’s Whole Meat Roll', desc: '', price: 170, tags: [] },
+    { name: 'Plate Shawarma', desc: '', price: 240, tags: [] },
+    { name: 'Cheesy Plate Shawarma', desc: '', price: 260, tags: [] },
+    { name: 'Loaded Shawarma Fries', desc: '', price: 210, tags: [] },
   ]},
-  { title: 'Sides', note: 'Made to share.', items: [
-    { name: 'Garlic Fries', desc: 'crinkle fries, toum, parsley', price: 99, tags: ['veg'] },
-    { name: 'Loaded Shawarma Fries', desc: 'fries, shredded chicken, cheese sauce, chilli flakes', price: 159, tags: ['spicy'] },
-    { name: 'Baba Ganoush & Pita', desc: 'smoky aubergine dip, olive oil, warm pita', price: 119, tags: ['veg'] },
+  { title: 'Roll Add-ons', note: 'Add-on variants for your roll.', items: [
+    { name: 'Single Cheese', desc: '', price: 20, tags: [] },
+    { name: 'Double Cheese', desc: '', price: 35, tags: [] },
+    { name: 'Spicy Variant', desc: '', price: 10, tags: ['spicy'] },
   ]},
-  { title: 'Sauces & Drinks', note: 'Add an extra dip for ₹20.', items: [
-    { name: 'Mint Lemonade', desc: 'fresh lemon, mint, a pinch of salt', price: 79, tags: [] },
-    { name: 'Rose Falooda', desc: 'rose syrup, vermicelli, basil seeds, ice cream', price: 129, tags: [] },
-    { name: 'Garlic Toum (tub)', desc: 'our famous whipped garlic sauce', price: 60, tags: ['best'] },
+  { title: 'BBQ / Al Faham', note: 'Sizes and prices: Quarter / Quarter-chest / Half / Full.', items: [
+    { name: 'Red Chilly BBQ', desc: 'Quarter / Quarter-chest / Half / Full', price: '170 / 180 / 335 / 660', tags: [] },
+    { name: 'Pepper Gold BBQ', desc: 'Quarter / Quarter-chest / Half / Full', price: '170 / 180 / 335 / 660', tags: [] },
+    { name: 'Texas BBQ', desc: 'Quarter / Quarter-chest / Half / Full', price: '180 / 190 / 355 / 680', tags: [] },
+    { name: 'Thai Pepper BBQ', desc: 'Quarter / Quarter-chest / Half / Full', price: '180 / 190 / 355 / 680', tags: [] },
+    { name: 'BBQ Meal', desc: 'Koozi rice, rumali roti, pickle, mint chutney, loose mayo, French fries, fresh lime.', price: 250, tags: [] },
+  ]},
+  { title: 'Combo Packs', note: '', items: [
+    { name: 'Shawarma Combo Pack', desc: '2 chicken shawarma rolls, 2 mojitos of choice, 1 cup spicy mayo, French fries.', price: 449, tags: [] },
+    { name: 'BBQ Combo Pack', desc: 'Red Chilly or Pepper Gold. 1 quarter BBQ or 1 quarter-chest BBQ (₹263 / ₹273), 1 rumali, 1 mojito of choice, 1 cup loose mayo, French fries.', price: '263 / 273', tags: [] },
+  ]},
+  { title: 'Daddy’s Rice Meal', note: 'BBQ Koozi Rice Meal in three sizes. Prices are exclusive of GST.', items: [
+    { name: 'Red Chilly Koozi Rice Meal', desc: 'Three sizes', price: '230 / 495 / 789', tags: [] },
+    { name: 'Texas Koozi Rice Meal', desc: 'Three sizes', price: '250 / 510 / 800', tags: [] },
+    { name: 'Pepper Gold Koozi Rice Meal', desc: 'Three sizes', price: '250 / 510 / 800', tags: [] },
+    { name: 'Thai Pepper Koozi Rice Meal', desc: 'Three sizes', price: '250 / 510 / 800', tags: [] },
+  ]},
+  { title: 'Falafels', note: '', items: [
+    { name: 'Falafel Rolls', desc: '', price: 99, tags: ['veg'] },
+    { name: 'Falafel Meal Box', desc: '', price: 169, tags: ['veg'] },
+    { name: 'Falafel Cheese Meal', desc: '', price: 200, tags: ['veg'] },
+  ]},
+  { title: 'Fries', note: '', items: [
+    { name: 'French Fries', desc: '', price: 60, tags: ['veg'] },
+    { name: 'Spicy French Fries', desc: '', price: 79, tags: ['veg', 'spicy'] },
+    { name: 'French Fries Roll', desc: '', price: 80, tags: ['veg'] },
+    { name: 'Loaded Fries', desc: '', price: 129, tags: [] },
+  ]},
+  { title: 'Add-ons', note: '', items: [
+    { name: 'Rumali', desc: '', price: 20, tags: [] },
+    { name: 'Falafel', desc: '1 piece', price: 30, tags: ['veg'] },
+    { name: 'Koozi Rice', desc: '', price: 90, tags: [] },
+    { name: 'Loose Mayonnaise', desc: '50 g', price: 15, tags: [] },
+    { name: 'Thick Mayonnaise', desc: '50 g', price: 20, tags: [] },
+    { name: 'Spicy Mayonnaise', desc: '50 g', price: 20, tags: ['spicy'] },
+    { name: 'Mint Chutney', desc: '50 g', price: 10, tags: [] },
+  ]},
+  { title: 'Juice', note: '', items: [
+    { name: 'Fresh Lime', desc: '', price: 40, tags: [] },
+    { name: 'Mint Lime', desc: '', price: 45, tags: [] },
+    { name: 'Water Melon', desc: '', price: 70, tags: [] },
+    { name: 'Shamam', desc: '', price: 70, tags: [] },
+    { name: 'Pineapple', desc: '', price: 80, tags: [] },
+  ]},
+  { title: 'Mojitos', note: 'Every mojito is ₹99.', items: [
+    { name: 'Black Currant', desc: '', price: 99, tags: [] },
+    { name: 'Guava', desc: '', price: 99, tags: [] },
+    { name: 'Passion Fruit', desc: '', price: 99, tags: [] },
+    { name: 'Kiwi', desc: '', price: 99, tags: [] },
+    { name: 'Mango', desc: '', price: 99, tags: [] },
+    { name: 'Green Apple', desc: '', price: 99, tags: [] },
+    { name: 'Orange', desc: '', price: 99, tags: [] },
+    { name: 'Water Melon', desc: '', price: 99, tags: [] },
+    { name: 'Blue Lagoon', desc: '', price: 99, tags: [] },
+    { name: 'Litchi', desc: '', price: 99, tags: [] },
+    { name: 'Virgin Mojito', desc: '', price: 99, tags: [] },
+    { name: 'Strawberry', desc: '', price: 99, tags: [] },
+  ]},
+  { title: 'Soft Drinks', note: 'Prices subject to change.', items: [
+    { name: 'Coca Cola', desc: '', price: '20 / 40', tags: [] },
+    { name: 'Sprite', desc: '', price: 40, tags: [] },
+    { name: 'Mineral Water', desc: '', price: 20, tags: [] },
   ]},
 ]
