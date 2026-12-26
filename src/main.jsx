@@ -6,6 +6,7 @@ import chefImg from './assets/chef-marwan.png'
 import logo from './assets/logo.webp'
 import wordmark from './assets/wordmark.webp'
 import Menu from './pages/Menu'
+import Gallery from './pages/Gallery'
 import Locations from './pages/Locations'
 import Process from './pages/Process'
 import { Complaints, Franchise } from './pages/Forms'
@@ -154,6 +155,62 @@ const NotFound = () => (
 function App() {
   const loc = useLocation()
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let remaining = 0
+    let lastTime = 0
+
+    function stop() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      remaining = 0
+    }
+
+    function advance(now) {
+      const elapsed = Math.max(1, now - lastTime)
+      lastTime = now
+      const fraction = 1 - Math.exp(-elapsed / 100)
+      const step = Math.abs(remaining) < 5 ? remaining
+        : Math.sign(remaining) * Math.max(1, Math.abs(remaining) * fraction)
+      const before = window.scrollY
+      window.scrollBy({ top: step, behavior: 'instant' })
+      remaining -= window.scrollY - before
+      if (Math.abs(remaining) <= 0.5 || window.scrollY === before) {
+        stop()
+      } else {
+        frame = requestAnimationFrame(advance)
+      }
+    }
+
+    function slowWheel(event) {
+      if (event.defaultPrevented || !event.cancelable || reducedMotion.matches) return stop()
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return stop()
+      if (!event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+      if (event.target.closest?.('dialog, input, textarea, select, [contenteditable]')) return stop()
+
+      event.preventDefault()
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 32
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1
+      if (remaining * event.deltaY < 0) remaining = 0
+      remaining += event.deltaY * unit * 0.6
+      if (!frame) {
+        lastTime = performance.now()
+        frame = requestAnimationFrame(advance)
+      }
+    }
+
+    window.addEventListener('wheel', slowWheel, { passive: false })
+    window.addEventListener('pointerdown', stop)
+    window.addEventListener('keydown', stop)
+    return () => {
+      stop()
+      window.removeEventListener('wheel', slowWheel)
+      window.removeEventListener('pointerdown', stop)
+      window.removeEventListener('keydown', stop)
+    }
+  }, [loc.pathname])
+
+  useEffect(() => {
     // Scroll to a home page section when the link asks for one, otherwise to the top.
     const s = loc.state?.scroll
     if (s) {
@@ -168,6 +225,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu />} />
+        <Route path="/gallery" element={<Gallery />} />
         <Route path="/process" element={<Process />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/complaints" element={<Complaints />} />
@@ -176,7 +234,10 @@ function App() {
       </Routes>
       <footer id="visit">
         <Link className="foot-logo" to="/" aria-label="Shawarma Daddy home"><img className="mark" src={logo} alt="" /></Link>
-        <p className="foot-links"><Link to="/menu">Menu</Link><Link to="/process">Our process</Link><Link to="/locations">Locations</Link><Link to="/franchise">Franchise</Link><Link to="/complaints">Complaints</Link></p>
+        <p className="foot-links">
+          {links.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}
+          <Link to="/complaints">Complaints</Link>
+        </p>
         <p>Address, opening hours and phone number go here</p>
       </footer>
     </>

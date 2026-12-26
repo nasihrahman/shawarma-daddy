@@ -58,7 +58,7 @@
   min-height: var(--screen);
   padding: 28px 6vw 0;
   position: relative;
-  overflow-x: clip;
+  overflow: clip;
 }
 
 .bubble {
@@ -127,7 +127,7 @@
   display: block;
   position: absolute;
   right: -14vw;
-  bottom: -18px;
+  bottom: 0;
   height: 100%;
   width: auto;
   max-width: none;
@@ -295,6 +295,7 @@
   }
 
   .chef {
+    overflow-y: visible;
     grid-template-columns: 1.2fr 1fr;
     grid-template-rows: 1fr auto;
     align-items: center;

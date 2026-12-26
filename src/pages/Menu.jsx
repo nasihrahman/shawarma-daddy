@@ -62,7 +62,7 @@ export default function Menu() {
             </ul>
           </section>
         ))}
-        <Link className="btn back" to="/">← Back to home</Link>
+        <Link className="btn back" to="/locations">Order Now</Link>
       </main>
     </>
   )

@@ -5,15 +5,18 @@ import { submitForm } from '../api'
 
 const Field = ({ label, name, required, children, ...rest }) => (
   <div className="field">
-    <label htmlFor={name}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+    <label htmlFor={name}>
+      {label}
+      {required ? <span aria-hidden="true"> *</span> : <small> (optional)</small>}
+    </label>
     {children ?? <input id={name} name={name} required={required} {...rest} />}
   </div>
 )
 
-const Select = ({ label, name, options, required }) => (
+const Select = ({ label, name, options, required, prompt }) => (
   <Field label={label} name={name} required={required}>
     <select id={name} name={name} required={required} defaultValue="">
-      <option value="" disabled>Select</option>
+      <option value="" disabled>{prompt}</option>
       {options.map(o => <option key={o}>{o}</option>)}
     </select>
   </Field>
@@ -38,7 +41,6 @@ function Shell({ tone, kind, kicker, title, lead, aside, formTitle, submitLabel,
           <p className="kicker">{kicker}</p>
           <h1>{title}</h1>
           <p className="lead">{lead}</p>
-          {aside}
         </div>
         <div className="form-card">
           {state.status === 'done' ? (
@@ -51,13 +53,26 @@ function Shell({ tone, kind, kicker, title, lead, aside, formTitle, submitLabel,
             </div>
           ) : (
             <form onSubmit={onSubmit}>
-              <h2>{formTitle}</h2>
+              <header className="form-heading">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {kind === 'complaint' ? (
+                    <path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 4v-4.2A3 3 0 0 1 2 15V6a3 3 0 0 1 3-3ZM7 8h10M7 13h6" />
+                  ) : (
+                    <path d="M4 11v10h16V11M4 3h16l2 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 8l1-5m4 5V3m5 5-1-5M9 21v-7h6v7" />
+                  )}
+                </svg>
+                <h2>{formTitle}</h2>
+              </header>
               {children}
               {state.status === 'error' && <p className="err" role="alert">Something went wrong. Please try again.</p>}
-              <button className="submit" disabled={state.status === 'busy'}>{state.status === 'busy' ? 'Sending…' : submitLabel}</button>
+              <button className="submit" disabled={state.status === 'busy'}>
+                {state.status === 'busy' ? 'Sending…' : submitLabel}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+              </button>
             </form>
           )}
         </div>
+        {aside}
       </div>
     </main>
   )
@@ -79,15 +94,15 @@ export function Complaints() {
       </div>
       <Field label="Email" name="email" type="email" autoComplete="email" />
       <div className="two">
-        <Select label="Outlet" name="outlet" required options={[...locations.map(l => l.name), 'Delivery order']} />
+        <Select label="Outlet" name="outlet" prompt="Select outlet" required options={[...locations.map(l => l.name), 'Delivery order']} />
         <Field label="Date of visit" name="date" type="date" required />
       </div>
       <div className="two">
-        <Select label="Complaint type" name="type" required options={['Food quality', 'Service', 'Hygiene', 'Delivery', 'Billing', 'Other']} />
-        <Field label="Order number (optional)" name="order" />
+        <Select label="Complaint type" name="type" prompt="Select type" required options={['Food quality', 'Service', 'Hygiene', 'Delivery', 'Billing', 'Other']} />
+        <Field label="Order number" name="order" />
       </div>
       <Field label="What went wrong?" name="details" required>
-        <textarea id="details" name="details" rows="5" required />
+        <textarea id="details" name="details" rows="3" placeholder="Describe your experience…" required />
       </Field>
     </Shell>
   )
@@ -113,15 +128,15 @@ export function Franchise() {
       </div>
       <Field label="Email" name="email" type="email" required autoComplete="email" />
       <div className="two">
-        <Field label="City or area you’re interested in" name="city" required />
-        <Select label="Investment budget" name="budget" required options={['Under ₹10 lakh', '₹10 to 25 lakh', '₹25 to 50 lakh', 'Above ₹50 lakh']} />
+        <Field label="Preferred city or area" name="city" required />
+        <Select label="Investment budget" name="budget" prompt="Select budget" required options={['Under ₹10 lakh', '₹10 to 25 lakh', '₹25 to 50 lakh', 'Above ₹50 lakh']} />
       </div>
       <div className="two">
-        <Select label="Background" name="background" required options={['Restaurant owner', 'Other business owner', 'Working professional', 'First-time entrepreneur']} />
-        <Select label="Do you have a property?" name="property" required options={['Yes', 'No, still searching']} />
+        <Select label="Background" name="background" prompt="Select background" required options={['Restaurant owner', 'Other business owner', 'Working professional', 'First-time entrepreneur']} />
+        <Select label="Do you have a property?" name="property" prompt="Select an option" required options={['Yes', 'No, still searching']} />
       </div>
-      <Field label="Anything else you’d like us to know?" name="message">
-        <textarea id="message" name="message" rows="4" />
+      <Field label="Additional details" name="message">
+        <textarea id="message" name="message" rows="3" />
       </Field>
     </Shell>
   )
