@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { classics, special } from '../content'
-import chef from '../assets/chef-marwan.png'
+import chef from '../assets/chef-marwan.webp'
 
 const photos = [
   { image: special.image, name: 'Over the flame', alt: 'Shawarma roasting over live fire', style: 'roast' },

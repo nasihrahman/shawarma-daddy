@@ -577,9 +577,15 @@ figcaption span {
   max-width: 34em;
 }
 
-.special .btn {
-  background: var(--yellow);
-  color: var(--red);
+.special-link {
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.special-link:hover {
+  color: white;
 }
 
 @media(min-width:861px) {

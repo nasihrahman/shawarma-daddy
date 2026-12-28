@@ -2,7 +2,7 @@ import { business, pageMetadata } from '../seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { instagram, classics, special } from '../content'
-import chefImg from '../assets/chef-marwan.png'
+import chefImg from '../assets/chef-marwan.webp'
 import HeroVideo from '../components/HeroVideo'
 import Reviews from '../components/Reviews'
 
@@ -44,7 +44,7 @@ const Special = () => (
         <h3>{special.title}</h3>
         <p className="script">{special.sub}</p>
         <p>{special.text}</p>
-        <Link className="btn" href="/process">Learn more</Link>
+        <Link className="special-link" href="/process">Learn more</Link>
       </div>
     </div>
   </section>

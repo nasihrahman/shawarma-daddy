@@ -1,6 +1,7 @@
+import portrait from './assets/about-chef.webp'
 ﻿import logo from './assets/logo.webp'
-import wraps from './assets/special-sauce.jpg'
-import chef from './assets/legacy-chef.png'
+import wraps from './assets/special-sauce.webp'
+import chef from './assets/legacy-chef.webp'
 
 export const site = new URL(process.env.SITE_URL || 'https://shawarmadaddy.in')
 const brand = 'Shawarma Daddy'
@@ -12,15 +13,15 @@ const pages = {
   },
   '/about': {
     title: 'About Shawarma Daddy | Chef Marwan & Our Family Story',
-    description: 'Meet Chef Marwan and discover how his great-grandfather’s Syrian shawarma recipe found a new expression in the spices of Kerala.',
-    photo: chef,
+    description: 'Discover how Shawarma Daddy grew from a 300-square-foot kiosk to multiple outlets and how Chef Marwan blends Syrian spices with Kerala masala.',
+    photo: portrait,
   },
   '/menu': {
     title: 'Shawarma Menu & Prices | Shawarma Daddy',
     description: 'Browse chicken shawarma rolls, Shami shawarma, Arabic meals and family packs. Compare prices in rupees, fillings and serving sizes.',
   },
   '/process': {
-    title: 'Our Family Shawarma Recipe & Process | Shawarma Daddy',
+    title: 'Our Kitchen | Shawarma Daddy',
     description: 'Meet the chef behind our Syrian family recipe and see how we prepare chicken, blend Kerala spices and make our signature garlic sauce.',
     photo: chef,
   },
@@ -53,7 +54,7 @@ export function pageMetadata(path) {
     url: new URL(photo.src, site).href,
     width: photo.width,
     height: photo.height,
-    alt: photo === chef ? 'Shawarma Daddy chef in the kitchen' : 'Chicken shawarma wraps with garlic sauce',
+    alt: photo === wraps ? 'Chicken shawarma wraps with garlic sauce' : 'Shawarma Daddy chef',
   }
   return {
     title,

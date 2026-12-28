@@ -3,7 +3,7 @@
 export const links = [
   ['Menu', '/menu'],
   ['About Us', '/about'],
-  ['Our Process', '/process'],
+  ['Our Kitchen', '/process'],
   ['Gallery', '/gallery'],
   ['Locations', '/locations'],
   ['Franchise', '/franchise'],

@@ -1,6 +1,6 @@
 import shami from './assets/shami.webp'
-import legacyChef from './assets/legacy-chef.png'
-import specialSauce from './assets/special-sauce.jpg'
+import legacyChef from './assets/legacy-chef.webp'
+import specialSauce from './assets/special-sauce.webp'
 
 // Paste a YouTube watch, share, or embed link here. Leave blank for the placeholder.
 const processVideoUrl = 'https://www.youtube.com/watch?v=DTGPI0VVr7Y'
