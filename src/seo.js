@@ -1,0 +1,75 @@
+﻿import logo from './assets/logo.webp'
+import wraps from './assets/special-sauce.jpg'
+import chef from './assets/legacy-chef.png'
+
+export const site = new URL(process.env.SITE_URL || 'https://shawarmadaddy.in')
+const brand = 'Shawarma Daddy'
+const preview = process.env.VERCEL_ENV === 'preview'
+const pages = {
+  '/': {
+    title: 'Shawarma Daddy | Syrian Shawarma with Kerala Spices',
+    description: 'Discover our 150-year-old family recipe, where Syrian spices meet Kerala masala. Explore our shawarma menu, signature garlic sauce and kitchen.',
+  },
+  '/about': {
+    title: 'About Shawarma Daddy | Chef Marwan & Our Family Story',
+    description: 'Meet Chef Marwan and discover how his great-grandfather’s Syrian shawarma recipe found a new expression in the spices of Kerala.',
+    photo: chef,
+  },
+  '/menu': {
+    title: 'Shawarma Menu & Prices | Shawarma Daddy',
+    description: 'Browse chicken shawarma rolls, Shami shawarma, Arabic meals and family packs. Compare prices in rupees, fillings and serving sizes.',
+  },
+  '/process': {
+    title: 'Our Family Shawarma Recipe & Process | Shawarma Daddy',
+    description: 'Meet the chef behind our Syrian family recipe and see how we prepare chicken, blend Kerala spices and make our signature garlic sauce.',
+    photo: chef,
+  },
+  '/gallery': {
+    title: 'Shawarma Photos & Kitchen Gallery | Shawarma Daddy',
+    description: 'Take a look inside our kitchen and see our chef, slow-roasted chicken, golden Maria wedges and Shami shawarma.',
+  },
+  '/locations': {
+    title: 'Outlet Locations & Opening Hours | Shawarma Daddy',
+    description: 'Find Shawarma Daddy outlets, opening hours, phone numbers and directions.',
+    // Remove this flag once src/locations.js contains real outlets.
+    noIndex: true,
+  },
+  '/franchise': {
+    title: 'Shawarma Franchise Enquiry | Shawarma Daddy',
+    description: 'Explore a Shawarma Daddy franchise, from recipes and team training to launch support. Share your preferred city and investment budget.',
+  },
+  '/complaints': {
+    title: 'Customer Feedback & Complaints | Shawarma Daddy',
+    description: 'Tell Shawarma Daddy about your experience with food, service, delivery or billing. Include your outlet and order details.',
+  },
+}
+
+export const publicPaths = Object.keys(pages).filter(path => !pages[path].noIndex)
+
+export function pageMetadata(path) {
+  const { title, description, photo = wraps, noIndex } = pages[path]
+  const url = new URL(path, site).href
+  const image = {
+    url: new URL(photo.src, site).href,
+    width: photo.width,
+    height: photo.height,
+    alt: photo === chef ? 'Shawarma Daddy chef in the kitchen' : 'Chicken shawarma wraps with garlic sauce',
+  }
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    robots: { index: !preview && !noIndex, follow: true },
+    openGraph: { type: 'website', siteName: brand, locale: 'en_IN', title, description, url, images: [image] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
+  }
+}
+
+export const business = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: brand,
+  url: site.href,
+  logo: new URL(logo.src, site).href,
+  description: pages['/'].description,
+}

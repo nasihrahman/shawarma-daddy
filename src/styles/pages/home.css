@@ -423,6 +423,7 @@
 }
 
 .disc img {
+  height: auto;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -518,7 +519,8 @@ figcaption span {
   z-index: 1;
   display: block;
   width: 100%;
-  aspect-ratio: 5/7;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 15%;
 }

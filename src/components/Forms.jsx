@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { locations } from '../locations'
 import { submitForm } from '../api'
 
@@ -49,7 +51,7 @@ function Shell({ tone, kind, kicker, title, lead, aside, formTitle, submitLabel,
               <h2>Thank you</h2>
               <p>We have received your {kind === 'complaint' ? 'complaint' : 'enquiry'} and our team will be in touch soon.</p>
               {kind === 'complaint' && <p className="ref">Reference: <strong>{state.ref}</strong></p>}
-              <Link className="btn" to="/">Back to home</Link>
+              <Link className="btn" href="/">Back to home</Link>
             </div>
           ) : (
             <form onSubmit={onSubmit}>

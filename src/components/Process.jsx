@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import Image from 'next/image'
+import Link from 'next/link'
 import { processVideoEmbedUrl, steps } from '../process'
 
 export default function Process() {
@@ -36,14 +37,14 @@ export default function Process() {
               <p>{s.text}</p>
             </div>
             <div className={`proc-img ${s.tone || ''}`}>
-              {s.image && <img className="photo-fill" src={s.image} alt={s.alt} loading="lazy" />}
-              {s.cutout && <img className="cutout" src={s.cutout} alt={s.alt} loading="lazy" />}
+              {s.image && <Image sizes="(max-width: 860px) 94vw, 600px" className="photo-fill" src={s.image} alt={s.alt} loading="lazy" />}
+              {s.cutout && <img className="cutout" src={s.cutout.src} alt={s.alt} loading="lazy" />}
               {s.icon && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>}
             </div>
           </li>
         ))}
       </ul>
-      <Link className="btn back" to="/menu">See the menu</Link>
+      <Link className="btn back" href="/menu">See the menu</Link>
     </main>
   )
 }

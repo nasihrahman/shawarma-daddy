@@ -1,6 +1,13 @@
 // Edit the site's text here.
 // [label, route, optional home-page section to scroll to]
-export const links = [['Menu', '/menu'], ['Our Process', '/process'], ['Gallery', '/gallery'], ['Locations', '/locations'], ['Franchise', '/franchise']]
+export const links = [
+  ['Menu', '/menu'],
+  ['About Us', '/about'],
+  ['Our Process', '/process'],
+  ['Gallery', '/gallery'],
+  ['Locations', '/locations'],
+  ['Franchise', '/franchise'],
+]
 // SAMPLE reviews. Replace with real ones before launch.
 export const reviews = [
   { name: 'Sample reviewer 1', stars: 5, text: 'Placeholder for a real review about the chicken shawarma.' },

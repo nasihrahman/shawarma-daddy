@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { menu } from '../menu'
 
 const tagInfo = {
@@ -29,6 +29,24 @@ const Rotisserie = () => (
   </svg>
 )
 
+const menuSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: 'Shawarma Daddy Menu',
+  hasMenuSection: menu.map(category => ({
+    '@type': 'MenuSection',
+    name: category.title,
+    hasMenuItem: category.items.map(item => ({
+      '@type': 'MenuItem',
+      name: item.name,
+      description: item.desc || undefined,
+      offers: typeof item.price === 'number'
+        ? { '@type': 'Offer', price: item.price, priceCurrency: 'INR' }
+        : undefined,
+    })),
+  })),
+}
+
 export default function Menu() {
   return (
     <>
@@ -44,6 +62,7 @@ export default function Menu() {
         <Rotisserie />
       </header>
       <main className="menu-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema).replace(/</g, '\\u003c') }} />
         {menu.map(cat => (
           <section key={cat.title} className="cat">
             <div className="cat-head"><h2>{cat.title}</h2><span /></div>
@@ -62,7 +81,7 @@ export default function Menu() {
             </ul>
           </section>
         ))}
-        <Link className="btn back" to="/locations">Order Now</Link>
+        <Link className="btn back" href="/locations">Order Now</Link>
       </main>
     </>
   )
