@@ -1,9 +1,10 @@
 import { business, pageMetadata } from '../seo'
 import Link from 'next/link'
 import Image from 'next/image'
-import { instagram, classics, special } from '../content'
+import { classics, special } from '../content'
 import chefImg from '../assets/chef-marwan.webp'
 import HeroVideo from '../components/HeroVideo'
+import Instagram from '../components/Instagram'
 import Reviews from '../components/Reviews'
 
 export const metadata = pageMetadata('/')
@@ -69,21 +70,6 @@ const Classics = () => (
       </div>
       <Dish d={classics.dishes[1]} />
     </div>
-  </section>
-)
-
-const Instagram = () => (
-  <section className="insta" id="instagram">
-    <h2>Check us out on Instagram</h2>
-    <ul>
-      {instagram.posts.map(p => (
-        <li key={p.id}>
-          <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label="Open this post on Instagram">
-            {p.image && <img src={p.image} alt="" loading="lazy" />}
-          </a>
-        </li>
-      ))}
-    </ul>
   </section>
 )
 

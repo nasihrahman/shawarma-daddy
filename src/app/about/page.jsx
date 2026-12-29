@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import chef from '../../assets/about-chef.webp'
+import Instagram from '../../components/Instagram'
 import { pageMetadata } from '../../seo'
 
 export const metadata = pageMetadata('/about')
@@ -40,6 +41,7 @@ export default function About() {
           <Link className="about-menu" href="/menu">View our menu</Link>
         </div>
       </section>
+      <Instagram />
     </main>
   )
 }

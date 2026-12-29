@@ -30,9 +30,8 @@ const pages = {
     description: 'Take a look inside our kitchen and see our chef, slow-roasted chicken, golden Maria wedges and Shami shawarma.',
   },
   '/locations': {
-    title: 'Outlet Locations & Opening Hours | Shawarma Daddy',
-    description: 'Find Shawarma Daddy outlets, opening hours, phone numbers and directions.',
-    // Remove this flag once src/locations.js contains real outlets.
+    title: 'Outlet Locations | Shawarma Daddy',
+    description: 'Find Shawarma Daddy outlets, phone numbers and directions.',
     noIndex: true,
   },
   '/franchise': {

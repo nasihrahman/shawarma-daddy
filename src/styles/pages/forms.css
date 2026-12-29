@@ -8,10 +8,6 @@
   background: radial-gradient(rgba(255,246,214,.065) 1.3px, transparent 1.5px) 0 0/18px 18px var(--bg);
 }
 
-.form-page.blue {
-  --bg: #2f3469;
-}
-
 .form-page.charcoal {
   --bg: #231f20;
 }
@@ -61,40 +57,6 @@
   line-height: 1.6;
 }
 
-.steps {
-  list-style: none;
-  counter-reset: s;
-  display: grid;
-  gap: 24px;
-}
-
-.steps li {
-  counter-increment: s;
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  column-gap: 16px;
-}
-
-.steps li::before {
-  content: counter(s);
-  grid-row: span 2;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--red);
-  display: grid;
-  place-items: center;
-  font: 400 1.5rem/1 Norwester,Impact,sans-serif;
-}
-
-.steps strong {
-  font: 400 1.4rem/1.1 Norwester,Impact,sans-serif;
-  color: var(--yellow);
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
-
 .perks {
   list-style: none;
   display: grid;
@@ -129,15 +91,13 @@
   text-transform: uppercase;
 }
 
-.perks li > span,
-.steps span {
+.perks li > span {
   font-size: .95rem;
   color: #f5f3f2;
   line-height: 1.55;
 }
 
-.perks strong,
-.steps strong {
+.perks strong {
   margin-bottom: 5px;
 }
 
@@ -311,12 +271,6 @@
   stroke-linejoin: round;
 }
 
-.thanks .ref {
-  background: #f5f4f4;
-  border-radius: 12px;
-  padding: 8px 16px;
-}
-
 @media(min-width: 600px) {
   .two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -339,4 +293,135 @@
   .form-intro h1 {
     font-size: clamp(3.5rem, 5.6vw, 5rem);
   }
+}
+
+.complaint-page {
+  background: #fff6d6;
+  padding: clamp(32px, 5vw, 64px) 6vw clamp(44px, 6vw, 80px);
+}
+
+.complaint-layout {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.complaint-page h1 {
+  margin-bottom: clamp(24px, 4vw, 48px);
+  color: var(--red);
+  font-size: clamp(2.7rem, 6vw, 5.2rem);
+  text-transform: uppercase;
+}
+
+.complaint-grid {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+
+.complaint-outlets h2 {
+  margin-bottom: 16px;
+  font-size: 1.45rem;
+  text-transform: uppercase;
+}
+
+.complaint-outlets li {
+  padding: 17px 0;
+  border-top: 2px solid var(--red);
+}
+
+.complaint-outlets h3 {
+  margin-bottom: 8px;
+  font: 400 clamp(1.5rem, 3vw, 2rem)/1.1 Norwester, Impact, sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.complaint-outlet-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.complaint-outlet-details address {
+  font: 400 .92rem/1.55 Montserrat, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.complaint-map {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 17px;
+  border-radius: 999px;
+  background: var(--red);
+  color: white;
+  font: 400 1.05rem/1 Norwester, Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.complaint-map:hover { background: var(--ink); }
+
+.complaint-phone {
+  display: inline-block;
+  margin-top: 7px;
+  color: var(--red);
+  font-weight: 700;
+  font-size: .92rem;
+}
+
+.complaint-phone:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.complaint-intro {
+  margin-bottom: 20px;
+  font-size: .98rem;
+}
+
+.complaint-form .field label {
+  font: 400 1rem/1.35 Norwester, Impact, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.complaint-form .field label small {
+  font-family: Montserrat, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.complaint-form .field :is(input, select, textarea) {
+  background-color: #fff;
+  border-color: #b9a88b;
+  border-radius: 3px;
+}
+
+.complaint-form .field :is(input, select, textarea):focus {
+  border-color: var(--red);
+}
+
+.complaint-form .submit {
+  width: fit-content;
+  min-height: 44px;
+  margin-left: auto;
+  padding-inline: 22px;
+  border-radius: 999px;
+}
+
+.complaint-page :is(.complaint-phone, .complaint-map, .submit):focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (min-width: 860px) {
+  .complaint-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: clamp(36px, 6vw, 96px);
+  }
+
+  .complaint-form { grid-area: 1 / 2; }
+  .complaint-outlets { grid-area: 1 / 1; }
 }

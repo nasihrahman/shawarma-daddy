@@ -1,9 +1,8 @@
-import { locations } from '../locations'
+import { locations, outletMapUrl, outletPhoneUrl } from '../locations'
 import maria from '../assets/maria.webp'
 import shami from '../assets/shami.webp'
 
 const dishes = { maria, shami }
-const mapUrl = l => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.lines.join(', '))}`
 
 export default function Locations() {
   return (
@@ -21,10 +20,10 @@ export default function Locations() {
               <h2>{l.name}</h2>
               <div className="loc-row">
                 <address>{l.lines.map(line => <span key={line}>{line}</span>)}</address>
-                <a className="map" href={mapUrl(l)} target="_blank" rel="noopener noreferrer">Map</a>
+                <a className="map" href={outletMapUrl(l)} target="_blank" rel="noopener noreferrer">Map</a>
               </div>
-              <a className="tel" href={`tel:${l.phone.replace(/\s/g, '')}`}>{l.phone}</a>
-              <p className="hours">{l.hours}</p>
+              <a className="tel" href={outletPhoneUrl(l)}>{l.phone}</a>
+              {l.hours && <p className="hours">{l.hours}</p>}
             </li>
           ))}
         </ul>

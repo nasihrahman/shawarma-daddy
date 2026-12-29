@@ -24,77 +24,54 @@ const Select = ({ label, name, options, required, prompt }) => (
   </Field>
 )
 
-function Shell({ tone, kind, kicker, title, lead, aside, formTitle, submitLabel, children }) {
+function SubmissionForm({ kind, heading, submitLabel, children }) {
   const [state, setState] = useState({ status: 'idle' })
   const onSubmit = async e => {
     e.preventDefault()
     setState({ status: 'busy' })
     try {
-      const res = await submitForm(kind, Object.fromEntries(new FormData(e.target)))
-      setState({ status: 'done', ref: res.ref })
+      await submitForm(kind, Object.fromEntries(new FormData(e.target)))
+      setState({ status: 'done' })
     } catch {
       setState({ status: 'error' })
     }
   }
-  return (
-    <main className={`form-page ${tone}`}>
-      <div className="form-grid">
-        <div className="form-intro">
-          <p className="kicker">{kicker}</p>
-          <h1>{title}</h1>
-          <p className="lead">{lead}</p>
-        </div>
-        <div className="form-card">
-          {state.status === 'done' ? (
-            <div className="thanks" role="status">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7 12.5l3.3 3.3L17 9" /></svg>
-              <h2>Thank you</h2>
-              <p>We have received your {kind === 'complaint' ? 'complaint' : 'enquiry'} and our team will be in touch soon.</p>
-              {kind === 'complaint' && <p className="ref">Reference: <strong>{state.ref}</strong></p>}
-              <Link className="btn" href="/">Back to home</Link>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit}>
-              <header className="form-heading">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  {kind === 'complaint' ? (
-                    <path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 4v-4.2A3 3 0 0 1 2 15V6a3 3 0 0 1 3-3ZM7 8h10M7 13h6" />
-                  ) : (
-                    <path d="M4 11v10h16V11M4 3h16l2 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 8l1-5m4 5V3m5 5-1-5M9 21v-7h6v7" />
-                  )}
-                </svg>
-                <h2>{formTitle}</h2>
-              </header>
-              {children}
-              {state.status === 'error' && <p className="err" role="alert">Something went wrong. Please try again.</p>}
-              <button className="submit" disabled={state.status === 'busy'}>
-                {state.status === 'busy' ? 'Sending…' : submitLabel}
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
-              </button>
-            </form>
-          )}
-        </div>
-        {aside}
+  if (state.status === 'done') {
+    return (
+      <div className="thanks" role="status">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7 12.5l3.3 3.3L17 9" /></svg>
+        <h2>{kind === 'complaint' ? 'Demo complete' : 'Thank you'}</h2>
+        {kind === 'complaint' ? (
+          <p>This form is a demo. For help with your order, call the outlet directly.</p>
+        ) : (
+          <p>We have received your enquiry and our team will be in touch soon.</p>
+        )}
+        <Link className="btn" href="/">Back to home</Link>
       </div>
-    </main>
+    )
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      {heading}
+      {children}
+      {state.status === 'error' && <p className="err" role="alert">Something went wrong. Please try again.</p>}
+      <button className="submit" type="submit" disabled={state.status === 'busy'}>
+        {state.status === 'busy' ? 'Sending…' : submitLabel}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+      </button>
+    </form>
   )
 }
 
-const Steps = ({ items }) => (
-  <ol className="steps">{items.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ol>
-)
-
-export function Complaints() {
+export function ComplaintForm() {
   return (
-    <Shell tone="blue" kind="complaint" kicker="We’re listening" title="Complaint register"
-      lead="Something not right? Tell us what happened and we’ll make it right."
-      aside={<Steps items={[['Share the details', 'Fill in the form with as much as you can.'], ['We look into it', 'Our team reviews it with the outlet.'], ['We get back to you', 'You hear from us on the phone or by email.']]} />}
-      formTitle="Tell us what happened" submitLabel="Register complaint">
+    <SubmissionForm kind="complaint" submitLabel="Send feedback">
+      <Field label="Full name" name="name" required autoComplete="name" placeholder="Your name" />
       <div className="two">
-        <Field label="Your name" name="name" required autoComplete="name" />
-        <Field label="Phone" name="phone" type="tel" required autoComplete="tel" />
+        <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+        <Field label="Phone" name="phone" type="tel" required autoComplete="tel" placeholder="Your phone number" />
       </div>
-      <Field label="Email" name="email" type="email" autoComplete="email" />
       <div className="two">
         <Select label="Outlet" name="outlet" prompt="Select outlet" required options={[...locations.map(l => l.name), 'Delivery order']} />
         <Field label="Date of visit" name="date" type="date" required />
@@ -103,10 +80,10 @@ export function Complaints() {
         <Select label="Complaint type" name="type" prompt="Select type" required options={['Food quality', 'Service', 'Hygiene', 'Delivery', 'Billing', 'Other']} />
         <Field label="Order number" name="order" />
       </div>
-      <Field label="What went wrong?" name="details" required>
-        <textarea id="details" name="details" rows="3" placeholder="Describe your experience…" required />
+      <Field label="Comments" name="details" required>
+        <textarea id="details" name="details" rows="5" placeholder="Tell us about your experience." required />
       </Field>
-    </Shell>
+    </SubmissionForm>
   )
 }
 
@@ -116,14 +93,47 @@ const perks = [
   ['Brand and marketing', 'A loved brand, ready-made launch material and ongoing campaigns.', 'M3 11v3h3l7 4V7L6 11zM17 9a4 4 0 0 1 0 6'],
 ]
 
+function FranchiseLayout({ children }) {
+  return (
+    <main className="form-page charcoal">
+      <div className="form-grid">
+        <div className="form-intro">
+          <p className="kicker">Grow with us</p>
+          <h1>Own a Shawarma Daddy</h1>
+          <p className="lead">Tell us about yourself and our franchise team will get in touch.</p>
+        </div>
+        <div className="form-card">{children}</div>
+        <ul className="perks">
+          {perks.map(([title, description, path]) => (
+            <li key={title}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
+              <span><strong>{title}</strong>{description}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
+  )
+}
+
 export function Franchise() {
   return (
-    <Shell tone="charcoal" kind="franchise" kicker="Grow with us" title="Own a Shawarma Daddy"
-      lead="Tell us about yourself and our franchise team will get in touch."
-      aside={<ul className="perks">{perks.map(([t, d, p]) => (
-        <li key={t}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p} /></svg><span><strong>{t}</strong>{d}</span></li>
-      ))}</ul>}
-      formTitle="Franchise enquiry" submitLabel="Send enquiry">
+    <FranchiseLayout>
+      <FranchiseForm />
+    </FranchiseLayout>
+  )
+}
+
+function FranchiseForm() {
+  return (
+    <SubmissionForm kind="franchise" submitLabel="Send enquiry" heading={
+      <header className="form-heading">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 11v10h16V11M4 3h16l2 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 8l1-5m4 5V3m5 5-1-5M9 21v-7h6v7" />
+        </svg>
+        <h2>Franchise enquiry</h2>
+      </header>
+    }>
       <div className="two">
         <Field label="Your name" name="name" required autoComplete="name" />
         <Field label="Phone" name="phone" type="tel" required autoComplete="tel" />
@@ -140,6 +150,6 @@ export function Franchise() {
       <Field label="Additional details" name="message">
         <textarea id="message" name="message" rows="3" />
       </Field>
-    </Shell>
+    </SubmissionForm>
   )
 }

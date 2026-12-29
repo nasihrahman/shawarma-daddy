@@ -1,6 +1,39 @@
-// SAMPLE locations. Replace with the real outlets.
-export const locations = [
-  { name: 'Main Street Outlet', tone: 'yellow', dish: 'maria', lines: ['12 Sample Street', 'Your City, 000000'], phone: '+91 00000 00001', hours: 'Daily, 11 am to 11 pm' },
-  { name: 'Race Course Outlet', tone: 'red', dish: 'shami', lines: ['48 Sample Road', 'Your City, 000000'], phone: '+91 00000 00002', hours: 'Daily, 12 pm to midnight' },
-  { name: 'Delivery & Catering Hub', tone: 'blue', dish: 'maria', lines: ['7 Sample Avenue', 'Your City, 000000'], phone: '+91 00000 00003', hours: 'Daily, 10 am to 10 pm' },
+﻿export const locations = [
+  {
+    name: 'Kakkanad',
+    lines: ['CS Jerald Road, Rajagiri Valley', 'Kakkanad, Kochi, Kerala 682037'],
+    phone: '+91 79943 44405',
+    tone: 'yellow',
+    dish: 'maria',
+  },
+  {
+    name: 'Edappally',
+    lines: ['NH Bypass Road, near Oberon Mall', 'Edappally, Kochi, Kerala 682024'],
+    phone: '+91 79943 33391',
+    tone: 'red',
+    dish: 'shami',
+  },
+  {
+    name: 'Aluva',
+    lines: ['Near Premam Bridge, Uliyannoor', 'Aluva, Kerala 683108'],
+    phone: '+91 99952 50153',
+    tone: 'blue',
+    dish: 'maria',
+  },
+  {
+    name: 'MG Road',
+    lines: ['Safa Complex, Pai Brothers Lane', 'MG Road, Kochi, Kerala 682035'],
+    phone: '+91 99955 59650',
+    tone: 'yellow',
+    dish: 'shami',
+  },
 ]
+
+export function outletMapUrl(outlet) {
+  const query = ['Shawarma Daddy', outlet.name, ...outlet.lines].join(', ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
+export function outletPhoneUrl(outlet) {
+  return `tel:${outlet.phone.replace(/\s/g, '')}`
+}

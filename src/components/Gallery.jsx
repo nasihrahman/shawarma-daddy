@@ -36,7 +36,6 @@ export default function Gallery() {
             }}
           >
             <Image sizes="(max-width: 760px) 90vw, 380px" src={photo.image} alt={photo.alt} />
-            <span>{photo.name}</span>
           </button>
         ))}
       </div>
@@ -53,7 +52,7 @@ export default function Gallery() {
         <Image sizes="(max-width: 940px) 92vw, 860px" src={current.image} alt={current.alt} />
         <div>
           <button aria-label="Previous photo" onClick={() => move(-1)}>←</button>
-          <p aria-live="polite">{current.name} · {index + 1}/{photos.length}</p>
+          <p aria-live="polite">{index + 1}/{photos.length}</p>
           <button aria-label="Next photo" onClick={() => move(1)}>→</button>
         </div>
       </dialog>
