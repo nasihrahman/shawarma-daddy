@@ -4,6 +4,7 @@
 @import "./styles/components.css";
 @import "./styles/footer.css";
 @import "./styles/pages/home.css";
+@import "./styles/pages/about.css";
 @import "./styles/pages/menu.css";
 @import "./styles/pages/locations.css";
 @import "./styles/pages/forms.css";

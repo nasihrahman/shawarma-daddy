@@ -1,6 +1,9 @@
+'use client'
+
+import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { classics, special } from '../content'
-import chef from '../assets/chef-marwan.png'
+import chef from '../assets/chef-marwan.webp'
 
 const photos = [
   { image: special.image, name: 'Over the flame', alt: 'Shawarma roasting over live fire', style: 'roast' },
@@ -23,7 +26,7 @@ export default function Gallery() {
       <div className="gallery-grid">
         {photos.map((photo, i) => (
           <button
-            key={photo.image}
+            key={photo.image.src}
             className={`gallery-tile ${photo.style}`}
             aria-label={`Enlarge photo: ${photo.name}`}
             aria-haspopup="dialog"
@@ -32,8 +35,7 @@ export default function Gallery() {
               dialog.current.showModal()
             }}
           >
-            <img src={photo.image} alt={photo.alt} />
-            <span>{photo.name}</span>
+            <Image sizes="(max-width: 760px) 90vw, 380px" src={photo.image} alt={photo.alt} />
           </button>
         ))}
       </div>
@@ -47,10 +49,10 @@ export default function Gallery() {
         }}
       >
         <button className="gallery-close" aria-label="Close photo" onClick={() => dialog.current.close()}>×</button>
-        <img src={current.image} alt={current.alt} />
+        <Image sizes="(max-width: 940px) 92vw, 860px" src={current.image} alt={current.alt} />
         <div>
           <button aria-label="Previous photo" onClick={() => move(-1)}>←</button>
-          <p aria-live="polite">{current.name} · {index + 1}/{photos.length}</p>
+          <p aria-live="polite">{index + 1}/{photos.length}</p>
           <button aria-label="Next photo" onClick={() => move(1)}>→</button>
         </div>
       </dialog>

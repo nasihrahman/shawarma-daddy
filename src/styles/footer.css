@@ -1,33 +1,74 @@
-footer {
+﻿.site-footer {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 16px;
   background: var(--yellow);
-  color: var(--red);
-  font-weight: 700;
-  text-align: center;
-  padding: 40px 5vw;
+  color: var(--ink);
 }
 
-.foot-links {
+.footer-brand {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.footer-brand img {
+  display: block;
+  height: auto;
+}
+
+.footer-mark { width: 52px; }
+.footer-wordmark { width: 108px; }
+
+.footer-socials, .footer-actions {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  margin-bottom: 12px;
-}
-
-.foot-links a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.foot-logo {
-  display: flex;
   justify-content: center;
-  align-items: flex-end;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
 }
 
-.foot-logo .mark {
-  height: 76px;
-  width: auto;
+.footer-socials a, .footer-actions a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.footer-socials a {
+  width: 44px;
+}
+
+.footer-socials svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-actions a {
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--yellow);
+  text-align: center;
+  text-transform: uppercase;
+  font: 400 1rem/1.2 Norwester, Impact, sans-serif;
+}
+
+.footer-actions .footer-find {
+  background: transparent;
+  color: var(--ink);
+}
+
+.footer-socials a:hover, .footer-actions .footer-find:hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.footer-actions a:not(.footer-find):hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--ink);
 }

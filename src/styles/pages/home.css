@@ -423,6 +423,7 @@
 }
 
 .disc img {
+  height: auto;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -518,7 +519,8 @@ figcaption span {
   z-index: 1;
   display: block;
   width: 100%;
-  aspect-ratio: 5/7;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 15%;
 }
@@ -575,9 +577,15 @@ figcaption span {
   max-width: 34em;
 }
 
-.special .btn {
-  background: var(--yellow);
-  color: var(--red);
+.special-link {
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.special-link:hover {
+  color: white;
 }
 
 @media(min-width:861px) {

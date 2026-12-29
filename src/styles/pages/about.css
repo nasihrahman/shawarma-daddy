@@ -1,0 +1,87 @@
+.about {
+  background: #fff6d6;
+}
+
+.about-story {
+  width: min(88%, 1120px);
+  margin: auto;
+  padding: clamp(44px, 6vw, 88px) 0 88px;
+  display: grid;
+  align-items: center;
+  gap: 40px;
+}
+
+.about-story h1 {
+  color: var(--red);
+  font-size: clamp(3.4rem, 8vw, 6.8rem);
+  text-transform: uppercase;
+  margin: 20px 0 26px;
+}
+
+.about-story p + p {
+  margin-top: 16px;
+}
+
+.about-portrait {
+  position: relative;
+  width: min(90%, 412px);
+  justify-self: center;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 32px;
+  box-shadow: 9px 9px var(--yellow);
+}
+
+.about-kitchen {
+  width: min(88%, 1120px);
+  margin: auto;
+  padding: clamp(36px, 5vw, 64px) 0;
+  border-top: 3px solid var(--yellow);
+  display: grid;
+  gap: 36px;
+}
+
+.about-kitchen h2 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  margin-bottom: 18px;
+}
+
+.about-kitchen p + p {
+  margin-top: 16px;
+}
+
+.about-note {
+  background: #2f3469;
+  color: #fff6d6;
+  text-align: center;
+  padding: 64px 6vw;
+}
+
+.about-note h2 {
+  color: var(--yellow);
+}
+
+.about-note blockquote {
+  max-width: 38em;
+  font: italic 400 clamp(1.1rem, 2vw, 1.4rem)/1.6 Poppins, sans-serif;
+  margin: 24px auto;
+}
+
+.about-menu {
+  display: inline-block;
+  margin: 16px 24px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 861px) {
+  .about-story,
+  .about-kitchen {
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+  }
+}

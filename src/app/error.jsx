@@ -1,0 +1,10 @@
+'use client'
+
+export default function ErrorPage({ reset }) {
+  return (
+    <main className="notfound">
+      <h1>Something went wrong</h1>
+      <button className="btn" onClick={reset}>Try again</button>
+    </main>
+  )
+}

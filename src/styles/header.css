@@ -85,9 +85,10 @@ nav ul {
   line-height: 1;
 }
 
-@media(min-width:1001px) and (max-width:1150px) {
+@media(min-width:1001px) and (max-width:1250px) {
   nav ul {
-    gap: 14px;
+    gap: clamp(10px, 1.2vw, 15px);
+    letter-spacing: .04em;
     font-size: 1.05rem;
   }
 }

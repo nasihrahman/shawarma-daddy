@@ -1,12 +1,13 @@
 /* Process page */
 
 .proc-page {
+  --process-width: 1160px;
   background: #fff6d6;
   padding: 64px 6vw 96px;
 }
 
 .proc-head {
-  max-width: 1000px;
+  max-width: var(--process-width);
   margin: 0 auto 56px;
 }
 
@@ -25,7 +26,7 @@
 }
 
 .proc-video {
-  max-width: 1000px;
+  max-width: var(--process-width);
   aspect-ratio: 16 / 9;
   margin: 0 auto 56px;
   border-radius: 14px;
@@ -55,9 +56,9 @@
   color: var(--yellow);
 }
 
-.proc-page ol {
+.proc-page ul {
   list-style: none;
-  max-width: 1000px;
+  max-width: var(--process-width);
   margin: 0 auto 56px;
   display: grid;
   gap: 64px;
@@ -67,12 +68,6 @@
   display: grid;
   gap: 24px;
   align-items: center;
-}
-
-.num {
-  font: 400 clamp(2.4rem,5vw,3.4rem)/1 Norwester,Impact,sans-serif;
-  color: var(--red);
-  letter-spacing: .04em;
 }
 
 .proc-text h2 {
@@ -88,7 +83,10 @@
 }
 
 .proc-img {
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 4/3;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   border-radius: 14px;
   overflow: hidden;
   display: grid;
@@ -136,10 +134,21 @@
   margin: 0 auto;
 }
 
+@media(max-width:860px) {
+  .proc-img {
+    width: calc(100% + 6vw);
+    margin-inline: -3vw;
+  }
+}
+
 @media(min-width:861px) {
   .proc-page li {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.2fr;
     gap: 64px;
+  }
+
+  .proc-page li.flip {
+    grid-template-columns: 1.2fr 1fr;
   }
 
   .proc-page li.flip .proc-img {

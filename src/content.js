@@ -1,6 +1,13 @@
 // Edit the site's text here.
 // [label, route, optional home-page section to scroll to]
-export const links = [['Menu', '/menu'], ['Our Process', '/process'], ['Gallery', '/gallery'], ['Locations', '/locations'], ['Franchise', '/franchise']]
+export const links = [
+  ['Menu', '/menu'],
+  ['About Us', '/about'],
+  ['Our Kitchen', '/process'],
+  ['Gallery', '/gallery'],
+  ['Locations', '/locations'],
+  ['Franchise', '/franchise'],
+]
 // SAMPLE reviews. Replace with real ones before launch.
 export const reviews = [
   { name: 'Sample reviewer 1', stars: 5, text: 'Placeholder for a real review about the chicken shawarma.' },
@@ -33,6 +40,6 @@ export const special = {
   outline: 'Shawarma Made with Passion',
   title: 'The Shawarma Daddy way',
   sub: 'Slow-roasted, hand-carved, rolled fresh',
-  text: 'Every shawarma starts with chicken marinated in our own blend of Syrian spices and Kerala masala. It is stacked by hand, roasted slowly over live fire and carved to order, then rolled in warm flatbread with our signature garlic sauce. No shortcuts, just the flavour of a family recipe.',
+  text: 'Our chef inherited a 150-year-old shawarma recipe that his great-grandfather passed down through the family. Today, he blends the Syrian spices of that recipe with Kerala masala to marinate the chicken. We stack it by hand, slow-roast it over live fire and carve it to order, then wrap it in warm flatbread with our signature garlic sauce.',
   image: stand,
 }
