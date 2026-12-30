@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react'
 import { links } from '../content'
 import useWheelScroll from './useWheelScroll'
 import logo from '../assets/logo.webp'
-import wordmark from '../assets/wordmark.webp'
+import wordmark from '../assets/pngtextnoyello.png'
 
 export default function Navbar() {
   const pathname = usePathname()

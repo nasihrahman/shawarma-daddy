@@ -2,8 +2,6 @@ import { locations, outletMapUrl, outletPhoneUrl } from '../locations'
 import maria from '../assets/maria.webp'
 import shami from '../assets/shami.webp'
 
-const dishes = { maria, shami }
-
 export default function Locations() {
   return (
     <>
@@ -16,7 +14,15 @@ export default function Locations() {
         <ul>
           {locations.map(l => (
             <li key={l.name}>
-              <div className={`loc-img ${l.tone}`}><img src={dishes[l.dish].src} alt="" loading="lazy" /></div>
+              <div className={`loc-img ${l.tone}`}>
+                <img
+                  className="loc-outlet-photo"
+                  src={l.photo.src}
+                  alt={l.photoAlt ?? ''}
+                  style={l.photoPosition ? { objectPosition: l.photoPosition } : undefined}
+                  loading="lazy"
+                />
+              </div>
               <h2>{l.name}</h2>
               <div className="loc-row">
                 <address>{l.lines.map(line => <span key={line}>{line}</span>)}</address>

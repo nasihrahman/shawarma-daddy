@@ -8,7 +8,7 @@ export default function Reviews() {
   const slide = dir => track.current.scrollBy({ left: dir * (track.current.firstChild.offsetWidth + 24), behavior: 'smooth' })
   return (
     <section className="reviews" id="reviews" data-nosnippet="">
-      <h2>Customer reviews</h2>
+      <h2>What Our Customers Say</h2>
       <p>Sample text until Google reviews are connected.</p>
       <div className="rail">
       <button className="prev" aria-label="Previous reviews" onClick={() => slide(-1)}>←</button>

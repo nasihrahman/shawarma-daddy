@@ -1,0 +1,1757 @@
+diff --git after/src/app/page.jsx before/src/app/page.jsx
+index cfdb2c2..87dafd1 100644
+--- after/src/app/page.jsx
++++ before/src/app/page.jsx
+@@ -13,11 +13,9 @@ const Hero = () => (
+   <header className="hero" id="home">
+     <HeroVideo />
+     <div>
+-      <h1>Syrian shawarma.<br /><span>Kerala spice.</span></h1>
+-      <div className="hero-actions">
+-        <Link className="btn" href="/menu">View menu</Link>
+-        <Link className="btn hero-order" href="/locations">Order now</Link>
+-      </div>
++      <h1 className="sr-only">Shawarma Daddy</h1>
++      <p>Simply delicious</p>
++      <Link className="btn" href="/locations">Order now</Link>
+     </div>
+   </header>
+ )
+@@ -25,16 +23,17 @@ const Hero = () => (
+ const Chef = () => (
+   <section className="chef" id="chef">
+     <div className="bubble">
+-      <blockquote>“At Shawarma Daddy, every dish tells a story rooted in my Syrian heritage and the rich culinary traditions of Kerala.”</blockquote>
++      <blockquote>“At Shawarma Daddy, every dish tells a story rooted in my Syrian heritage and the rich culinary traditions of Kerala. Inspired by my great-grandfather’s recipes, passed down through 150 years of family tradition, I bring together authentic Syrian flavours and the bold, aromatic spices of Kerala masala. It’s a blend of two food cultures, crafted with passion and served with love. Every bite is a taste of my family’s legacy and the beautiful harmony of Syria and Kerala.”</blockquote>
+       <p>Chef Marwan, Shawarma Daddy</p>
+     </div>
+-    <Link className="btn menu-btn" href="/about">Our story</Link>
++    <Link className="btn menu-btn" href="/menu">View menu</Link>
+     <div className="photo"><Image sizes="(max-width: 860px) 100vw, 50vw" src={chefImg} alt="Our chef, smiling with arms crossed" /></div>
+   </section>
+ )
+ 
+ const Special = () => (
+   <section className="special" id="special">
++    <h2 className="outline">{special.outline}</h2>
+     <div className="special-grid">
+       <div className="special-photo">
+         <span className="dot dot-grey" aria-hidden="true" />
+@@ -43,10 +42,10 @@ const Special = () => (
+         <Image sizes="420px" src={special.image} alt="Shawarma being prepared over live fire" loading="lazy" />
+       </div>
+       <div className="special-text">
+-        <h2>{special.title}</h2>
++        <h3>{special.title}</h3>
+         <p className="script">{special.sub}</p>
+         <p>{special.text}</p>
+-        <Link className="btn" href="/process">Explore our kitchen</Link>
++        <Link className="special-link" href="/process">Learn more</Link>
+       </div>
+     </div>
+   </section>
+@@ -66,7 +65,7 @@ const Classics = () => (
+       <div className="mid">
+         <p className="kicker">{classics.kicker}</p>
+         <h2>{classics.title}</h2>
+-        {classics.tagline && <p className="sub">{classics.tagline}</p>}
++        <p className="sub">{classics.tagline}</p>
+         <Link className="btn" href="/menu">View menu</Link>
+       </div>
+       <Dish d={classics.dishes[1]} />
+@@ -79,9 +78,9 @@ export default function Home() {
+     <main>
+       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, '\\u003c') }} />
+       <Hero />
+-      <Classics />
+       <Chef />
+       <Special />
++      <Classics />
+       <Reviews />
+       <Instagram />
+     </main>
+diff --git after/src/components/HeroVideo.jsx before/src/components/HeroVideo.jsx
+index c3f3572..085ee12 100644
+--- after/src/components/HeroVideo.jsx
++++ before/src/components/HeroVideo.jsx
+@@ -1,11 +1,9 @@
+ 'use client'
+ 
+-import { useEffect, useRef, useState } from 'react'
++import { useEffect, useRef } from 'react'
+ 
+ export default function HeroVideo() {
+   const ref = useRef(null)
+-  const [playing, setPlaying] = useState(false)
+-  const pausedByUser = useRef(false)
+ 
+   useEffect(() => {
+     const video = ref.current
+@@ -16,7 +14,7 @@ export default function HeroVideo() {
+       const src = mobile.matches ? '/mbhero.mp4' : '/hero.mp4'
+       if (video.getAttribute('src') !== src) video.src = src
+ 
+-      if (motion.matches || pausedByUser.current) {
++      if (motion.matches) {
+         video.pause()
+       } else {
+         video.play().catch(() => {})
+@@ -33,22 +31,5 @@ export default function HeroVideo() {
+     }
+   }, [])
+ 
+-  function toggleVideo() {
+-    const video = ref.current
+-    pausedByUser.current = !video.paused
+-    if (video.paused) video.play().catch(() => {})
+-    else video.pause()
+-  }
+-
+-  return (
+-    <>
+-      <video ref={ref} muted loop playsInline preload="metadata" aria-hidden="true"
+-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+-      <button className="hero-playback" onClick={toggleVideo} aria-label={playing ? 'Pause video' : 'Play video'}>
+-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+-          <path d={playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3v18l15-9z'} />
+-        </svg>
+-      </button>
+-    </>
+-  )
++  return <video ref={ref} muted loop playsInline preload="metadata" />
+ }
+diff --git after/src/components/Instagram.jsx before/src/components/Instagram.jsx
+index 72b2801..572256a 100644
+--- after/src/components/Instagram.jsx
++++ before/src/components/Instagram.jsx
+@@ -1,29 +1,14 @@
+ import { instagram } from '../content'
+ 
+ export default function Instagram() {
+-  const posts = instagram.posts.filter(post => post.image && post.href)
+-  if (!posts.length) {
+-    return (
+-      <section className="insta insta-profile" id="instagram">
+-        <h2>Follow us on Instagram</h2>
+-        <a className="btn" href="https://www.instagram.com/shawarmadaddy/" target="_blank" rel="noopener noreferrer">
+-          @shawarmadaddy
+-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+-            <path d="M5 19 19 5M5 5h14v14" />
+-          </svg>
+-        </a>
+-      </section>
+-    )
+-  }
+-
+   return (
+     <section className="insta" id="instagram">
+       <h2>Check us out on Instagram</h2>
+       <ul>
+-        {posts.map(p => (
++        {instagram.posts.map(p => (
+           <li key={p.id}>
+             <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label="Open this post on Instagram">
+-              <img src={p.image} alt="" loading="lazy" />
++              {p.image && <img src={p.image} alt="" loading="lazy" />}
+             </a>
+           </li>
+         ))}
+diff --git after/src/components/Locations.jsx before/src/components/Locations.jsx
+index 3ceb665..0f1ef4f 100644
+--- after/src/components/Locations.jsx
++++ before/src/components/Locations.jsx
+@@ -1,37 +1,39 @@
+ import { locations, outletMapUrl, outletPhoneUrl } from '../locations'
++import maria from '../assets/maria.webp'
++import shami from '../assets/shami.webp'
+ 
+ export default function Locations() {
+   return (
+-    <main className="loc-page">
+-      <h1>Locations</h1>
+-      <ul>
+-        {locations.map(l => (
+-          <li key={l.name}>
+-            <div className={`loc-img ${l.tone}`}>
+-              <img
+-                className="loc-outlet-photo"
+-                src={l.photo.src}
+-                alt={l.photoAlt ?? ''}
+-                style={l.photoPosition ? { objectPosition: l.photoPosition } : undefined}
+-                loading="lazy"
+-              />
+-            </div>
+-            <h2>{l.name}</h2>
+-            <address>{l.lines.map(line => <span key={line}>{line}</span>)}</address>
+-            {l.hours && <p className="hours">{l.hours}</p>}
+-            <div className="loc-actions">
+-              <a className="btn" href={outletMapUrl(l)} target="_blank" rel="noopener noreferrer" aria-label={`Directions to ${l.name}`}>
+-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8 7-18Z" /></svg>
+-                Directions
+-              </a>
+-              <a className="tel" href={outletPhoneUrl(l)} aria-label={`Call ${l.name} at ${l.phone}`}>
+-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v3a3 3 0 0 1-3 3C10 20 4 14 3 6a3 3 0 0 1 3-3Z" /></svg>
+-                {l.phone}
+-              </a>
+-            </div>
+-          </li>
+-        ))}
+-      </ul>
+-    </main>
++    <>
++      <header className="loc-hero">
++        <img src={maria.src} alt="" />
++        <img src={shami.src} alt="" />
++      </header>
++      <main className="loc-page">
++        <h1>Locations</h1>
++        <ul>
++          {locations.map(l => (
++            <li key={l.name}>
++              <div className={`loc-img ${l.tone}`}>
++                <img
++                  className="loc-outlet-photo"
++                  src={l.photo.src}
++                  alt={l.photoAlt ?? ''}
++                  style={l.photoPosition ? { objectPosition: l.photoPosition } : undefined}
++                  loading="lazy"
++                />
++              </div>
++              <h2>{l.name}</h2>
++              <div className="loc-row">
++                <address>{l.lines.map(line => <span key={line}>{line}</span>)}</address>
++                <a className="map" href={outletMapUrl(l)} target="_blank" rel="noopener noreferrer">Map</a>
++              </div>
++              <a className="tel" href={outletPhoneUrl(l)}>{l.phone}</a>
++              {l.hours && <p className="hours">{l.hours}</p>}
++            </li>
++          ))}
++        </ul>
++      </main>
++    </>
+   )
+ }
+diff --git after/src/components/Menu.jsx before/src/components/Menu.jsx
+index 6c2f63f..41449ab 100644
+--- after/src/components/Menu.jsx
++++ before/src/components/Menu.jsx
+@@ -1,11 +1,5 @@
+ import Link from 'next/link'
+ import { menu } from '../menu'
+-import MenuCategories from './MenuCategories'
+-
+-const categories = menu.map(({ title }) => ({
+-  title,
+-  id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+-}))
+ 
+ const tagInfo = {
+   spicy: { label: 'Spicy', path: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z' },
+@@ -13,8 +7,6 @@ const tagInfo = {
+   best: { label: 'Bestseller', path: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z' },
+ }
+ 
+-const usedTags = new Set(menu.flatMap(category => category.items.flatMap(item => item.tags)))
+-
+ const Tag = ({ id }) => (
+   <svg className={`tag tag-${id}`} viewBox="0 0 24 24" role="img" aria-label={tagInfo[id].label}>
+     <title>{tagInfo[id].label}</title>
+@@ -22,6 +14,21 @@ const Tag = ({ id }) => (
+   </svg>
+ )
+ 
++// Hand-drawn rotisserie cone, used instead of a photo.
++const Rotisserie = () => (
++  <svg className="spit" viewBox="0 0 260 340" aria-hidden="true">
++    <line x1="130" y1="14" x2="130" y2="326" stroke="#fff6d6" strokeWidth="6" strokeLinecap="round" />
++    {Array.from({ length: 9 }, (_, i) => (
++      <ellipse key={i} cx="130" cy={74 + i * 26} rx={92 - i * 7} ry="17" fill={['#a8480c', '#c7651a', '#8a3a0c'][i % 3]} />
++    ))}
++    <ellipse cx="130" cy="58" rx="46" ry="14" fill="#e3121f" />
++    <circle cx="130" cy="40" r="14" fill="#ffc400" />
++    {[28, 218].map(x => (
++      <path key={x} d={`M${x} 290c-14-16 8-28-2-50 22 10 24 30 12 44`} fill="#ffc400" opacity=".9" />
++    ))}
++  </svg>
++)
++
+ const menuSchema = {
+   '@context': 'https://schema.org',
+   '@type': 'Menu',
+@@ -42,37 +49,40 @@ const menuSchema = {
+ 
+ export default function Menu() {
+   return (
+-    <main className="menu-page">
++    <>
+       <header className="menu-hero">
+-        <h1>Our menu</h1>
+-        <ul className="legend">
+-          {Object.keys(tagInfo).filter(id => usedTags.has(id)).map(id => <li key={id}><Tag id={id} />{tagInfo[id].label}</li>)}
+-        </ul>
+-      </header>
+-      <div className="menu-layout">
+-        <MenuCategories categories={categories} />
+-        <div className="menu-dishes">
+-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema).replace(/</g, '\\u003c') }} />
+-          {menu.map((cat, index) => (
+-            <section key={cat.title} id={categories[index].id} className="cat">
+-              <div className="cat-head"><h2>{cat.title}</h2><span /></div>
+-              {cat.note && <p className="note">{cat.note}</p>}
+-              <ul>
+-                {cat.items.map(it => (
+-                  <li key={it.name}>
+-                    <div className="row">
+-                      <span className="name">{it.name}{it.tags.map(t => <Tag key={t} id={t} />)}</span>
+-                      <span className="price">₹{it.price}</span>
+-                    </div>
+-                    {it.desc && <p>{it.desc}</p>}
+-                  </li>
+-                ))}
+-              </ul>
+-            </section>
+-          ))}
+-          <Link className="btn back" href="/locations">Order Now</Link>
++        <div>
++          <p className="eyebrow">Fresh off the spit</p>
++          <h1>Our menu</h1>
++          <p>Marinated overnight, carved to order, wrapped warm.</p>
++          <ul className="legend">
++            {Object.keys(tagInfo).map(id => <li key={id}><Tag id={id} />{tagInfo[id].label}</li>)}
++          </ul>
+         </div>
+-      </div>
+-    </main>
++        <Rotisserie />
++      </header>
++      <main className="menu-page">
++        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema).replace(/</g, '\\u003c') }} />
++        {menu.map(cat => (
++          <section key={cat.title} className="cat">
++            <div className="cat-head"><h2>{cat.title}</h2><span /></div>
++            <p className="note">{cat.note}</p>
++            <ul>
++              {cat.items.map(it => (
++                <li key={it.name}>
++                  <div className="row">
++                    <span className="name">{it.name}{it.tags.map(t => <Tag key={t} id={t} />)}</span>
++                    <span className="dots" aria-hidden="true" />
++                    <span className="price">₹{it.price}</span>
++                  </div>
++                  <p>{it.desc}</p>
++                </li>
++              ))}
++            </ul>
++          </section>
++        ))}
++        <Link className="btn back" href="/locations">Order Now</Link>
++      </main>
++    </>
+   )
+ }
+diff --git after/src/components/MenuCategories.jsx after/src/components/MenuCategories.jsx
+deleted file mode 100644
+index 68cdce1..0000000
+--- after/src/components/MenuCategories.jsx
++++ /dev/null
+@@ -1,53 +0,0 @@
+-﻿'use client'
+-
+-import { useEffect, useRef, useState } from 'react'
+-
+-export default function MenuCategories({ categories }) {
+-  const [active, setActive] = useState(categories[0].id)
+-  const controls = useRef(null)
+-
+-  useEffect(() => {
+-    const sections = categories.map(category => document.getElementById(category.id))
+-    const bar = controls.current
+-    const select = bar.querySelector('select')
+-    const update = () => {
+-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+-        setActive(categories.at(-1).id)
+-        return
+-      }
+-      const top = bar.getBoundingClientRect().top + select.offsetHeight
+-      const current = sections.findLast(section => section.getBoundingClientRect().top <= top + 40)
+-      setActive(current?.id ?? categories[0].id)
+-    }
+-    update()
+-    window.addEventListener('scroll', update, { passive: true })
+-    window.addEventListener('resize', update)
+-    return () => {
+-      window.removeEventListener('scroll', update)
+-      window.removeEventListener('resize', update)
+-    }
+-  }, [categories])
+-
+-  return (
+-    <nav className="menu-categories" ref={controls} aria-label="Menu categories">
+-      <select
+-        aria-label="Jump to menu category"
+-        value={active}
+-        onChange={event => {
+-          const id = event.target.value
+-          setActive(id)
+-          window.location.hash = id
+-        }}
+-      >
+-        {categories.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+-      </select>
+-      <ul>
+-        {categories.map(({ id, title }) => (
+-          <li key={id}>
+-            <a href={`#${id}`} aria-current={id === active ? 'location' : undefined}>{title}</a>
+-          </li>
+-        ))}
+-      </ul>
+-    </nav>
+-  )
+-}
+diff --git after/src/components/Navbar.jsx before/src/components/Navbar.jsx
+index 889d78e..6245f7c 100644
+--- after/src/components/Navbar.jsx
++++ before/src/components/Navbar.jsx
+@@ -1,54 +1,36 @@
+-﻿'use client'
++'use client'
+ 
+ import Link from 'next/link'
+ import { usePathname } from 'next/navigation'
+-import { useRef, useState } from 'react'
++import { useState, useEffect } from 'react'
+ import { links } from '../content'
++import useWheelScroll from './useWheelScroll'
+ import logo from '../assets/logo.webp'
+ import wordmark from '../assets/pngtextnoyello.png'
+ 
+ export default function Navbar() {
+   const pathname = usePathname()
++  const home = pathname === '/'
++  useWheelScroll(pathname)
+   const [open, setOpen] = useState(false)
+-  const toggle = useRef(null)
+-  const close = () => setOpen(false)
+-
++  const [past, setPast] = useState(false)
++  // On the home page the nav floats over the hero and gets its background after the hero.
++  useEffect(() => {
++    if (!home) return
++    const on = () => setPast(scrollY > (document.getElementById('home')?.offsetHeight ?? 0) - 90)
++    on()
++    addEventListener('scroll', on, { passive: true })
++    return () => removeEventListener('scroll', on)
++  }, [home])
++  const cls = [open && 'open', home && 'home', home && !past && !open && 'clear'].filter(Boolean).join(' ')
+   return (
+-    <nav
+-      className="site-nav"
+-      aria-label="Main"
+-      onBlur={event => {
+-        if (!event.currentTarget.contains(event.relatedTarget)) close()
+-      }}
+-      onKeyDown={event => {
+-        if (open && event.key === 'Escape') {
+-          close()
+-          toggle.current.focus()
+-        }
+-      }}
+-    >
+-      <Link className="logo" onClick={close} href="/">
+-        <img className="mark" src={logo.src} alt="" />
+-        <img className="word" src={wordmark.src} alt="Shawarma Daddy" />
+-      </Link>
+-      <button
+-        ref={toggle}
+-        className="menu-toggle"
+-        aria-label={open ? 'Close navigation' : 'Open navigation'}
+-        aria-expanded={open}
+-        aria-controls="main-links"
+-        onClick={() => setOpen(!open)}
+-      >
+-        <span /><span /><span />
+-      </button>
+-      <ul id="main-links" className={open ? 'is-open' : undefined}>
+-        {links.map(([label, to]) => (
+-          <li key={to}>
+-            <Link href={to} aria-current={pathname === to ? 'page' : undefined} onClick={close}>{label}</Link>
+-          </li>
+-        ))}
++    <nav className={cls}>
++      <Link className="logo" onClick={() => setOpen(false)} href="/"><img className="mark" src={logo.src} alt="" /><img className="word" src={wordmark.src} alt="Shawarma Daddy" /></Link>
++      <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
++      <ul>
++        {links.map(([label, to]) => <li key={label}><Link href={to} onClick={() => setOpen(false)}>{label}</Link></li>)}
++        <li><Link className="nav-order" href="/locations" onClick={() => setOpen(false)}>Order Now</Link></li>
+       </ul>
+-      <Link className="btn nav-order" href="/locations" onClick={close}>Order now</Link>
+     </nav>
+   )
+ }
+diff --git after/src/styles/base.css before/src/styles/base.css
+index 1b03a18..086fccf 100644
+--- after/src/styles/base.css
++++ before/src/styles/base.css
+@@ -5,10 +5,7 @@
+ }
+ 
+ :root {
+-  --nav: 84px;
+-  --cream: #fff6d6;
+-  --page-space: clamp(32px, 4vw, 64px);
+-  --page-title: clamp(3.2rem, 7vw, 5.5rem);
++  --nav: 96px;
+   --screen: calc(100svh - var(--nav) - env(safe-area-inset-top,0px));
+   --yellow: #ffc400;
+   --red: #e3121f;
+@@ -76,13 +73,8 @@ button {
+ }
+ 
+ :focus-visible {
+-  outline: 3px solid var(--ink);
+-  outline-offset: 3px;
+-  box-shadow: 0 0 0 3px white;
+-}
+-
+-@media (prefers-reduced-motion: reduce) {
+-  html { scroll-behavior: auto; }
++  outline: 3px solid var(--yellow);
++  outline-offset: 2px;
+ }
+ 
+ h1 {
+diff --git after/src/styles/components.css before/src/styles/components.css
+index 797f5b4..3b070ee 100644
+--- after/src/styles/components.css
++++ before/src/styles/components.css
+@@ -1,27 +1,18 @@
+-﻿.btn {
+-  display: inline-flex;
+-  justify-content: center;
+-  align-items: center;
+-  min-height: 44px;
++.btn {
++  display: inline-block;
+   background: var(--yellow);
+-  color: var(--ink);
+-  font: 400 1.2rem/1 Norwester, Impact, sans-serif;
+-  letter-spacing: .04em;
++  color: var(--red);
++  font: 400 1.25rem/1 Norwester,Impact,sans-serif;
++  letter-spacing: .05em;
+   text-transform: uppercase;
+-  padding: 15px 26px;
+-  border-radius: 99px;
+-  transition: background .18s, color .18s;
++  padding: 14px 30px;
++  border-radius: 40px;
+ }
+ 
+ .back {
+-  display: flex;
+-  width: fit-content;
++  display: block;
++  width: max-content;
+   margin: 0 auto;
+   background: var(--red);
+-  color: white;
+-}
+-
+-.btn:is(:hover, :focus-visible) {
+-  background: var(--ink);
+-  color: white;
++  color: #fff;
+ }
+diff --git after/src/styles/header.css before/src/styles/header.css
+index e44ade3..1c64c58 100644
+--- after/src/styles/header.css
++++ before/src/styles/header.css
+@@ -1,22 +1,25 @@
+-﻿.site-nav {
++nav {
++  min-height: var(--nav);
+   position: sticky;
+-  top: env(safe-area-inset-top, 0px);
++  top: env(safe-area-inset-top,0px);
+   z-index: 9;
++  background: #fff4f4 ;
++  color: var(--red);
++  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+   display: flex;
+-  align-items: center;
+-  gap: clamp(20px, 3vw, 52px);
+-  height: var(--nav);
+-  padding-inline: max(5vw, (100vw - 1440px) / 2);
+-  background: var(--cream);
+-  color: var(--ink);
+-  box-shadow: 0 1px 0 rgb(28 11 6 / 10%);
++  flex-wrap: wrap;
++  align-items: flex-end;
++  justify-content: space-between;
++  padding: .75rem clamp(12px,2vw,28px) 5px;
+ }
+ 
+ .logo {
+   display: flex;
+-  align-items: center;
+-  gap: 7px;
+-  margin-right: auto;
++  align-items: flex-end;
++  gap: 10px;
++  font-size: 1.7rem;
++  line-height: 1;
++  color: var(--red);
+ }
+ 
+ .logo img {
+@@ -24,97 +27,101 @@
+   width: auto;
+ }
+ 
+-.logo .mark { height: 56px; }
+-.logo .word { height: 45px; }
++.logo .mark {
++  height: 66px;
++}
+ 
+-.site-nav ul {
+-  display: flex;
+-  align-items: center;
+-  gap: clamp(16px, 2.1vw, 38px);
+-  font: 400 clamp(1rem, 1.35vw, 1.25rem)/1 Norwester, Impact, sans-serif;
+-  text-transform: uppercase;
+-  letter-spacing: .045em;
++.logo .word {
++  height: 52px;
++  margin-bottom: 4px;
+ }
+ 
+-.site-nav li a {
+-  display: flex;
+-  align-items: center;
+-  min-height: 44px;
++nav {
++  transition: background .25s,box-shadow .25s;
+ }
+ 
+-.site-nav li a:is([aria-current], :hover) {
+-  color: var(--red);
+-  text-decoration: underline;
+-  text-underline-offset: 7px;
+-  text-decoration-thickness: 2px;
++nav.home {
++  margin-bottom: calc(-1 * var(--nav));
+ }
+ 
+-.site-nav .nav-order {
+-  background: var(--red);
+-  color: white;
+-  font-size: 1.1rem;
+-  padding: 13px 22px;
++nav.clear {
++  background: transparent;
++  box-shadow: none;
+ }
+ 
+-.menu-toggle { display: none; }
++nav.clear a:not(.nav-order) {
++  text-shadow: 0 1px 10px rgba(0,0,0,.7);
++}
+ 
+-@media (max-width: 1000px) {
+-  :root { --nav: 70px; }
++.nav-order {
++  display: inline-block;
++  background: var(--red);
++  color: var(--yellow);
++  border-radius: 999px;
++  padding: .52em .72em;
++  white-space: nowrap;
++}
+ 
+-  .site-nav {
+-    padding-inline: 4vw;
+-    gap: 10px;
+-  }
++.nav-order:hover,.nav-order:focus-visible {
++  background: var(--yellow);
++  color: var(--red);
++}
+ 
+-  .logo .mark { height: 44px; }
+-  .logo .word { height: 34px; }
++nav ul {
++  display: flex;
++  align-items: center;
++  gap: 24px;
++  font: 400 1.2rem/1 Norwester,Impact,sans-serif;
++  text-transform: uppercase;
++  letter-spacing: .08em;
++  padding-bottom: 4px;
++}
+ 
+-  .site-nav .nav-order {
+-    font-size: 1rem;
+-    padding-inline: 16px;
+-  }
++.menu {
++  display: none;
++  border: 0;
++  background: none;
++  font-size: 2.2rem;
++  line-height: 1;
++}
+ 
+-  .menu-toggle {
+-    display: grid;
+-    place-content: center;
+-    gap: 5px;
+-    border: 0;
+-    background: transparent;
+-    order: 1;
++@media(min-width:1001px) and (max-width:1250px) {
++  nav ul {
++    gap: clamp(10px, 1.2vw, 15px);
++    letter-spacing: .04em;
++    font-size: 1.05rem;
+   }
++}
+ 
+-  .menu-toggle span {
+-    background: var(--red);
+-    width: 25px;
+-    height: 3px;
+-    border-radius: 3px;
++@media(max-width:1000px) {
++  .menu {
++    display: block;
+   }
+ 
+-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(8px) rotate(45deg); }
+-  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-8px) rotate(-45deg); }
+-
+-  .site-nav ul {
++  nav ul {
+     display: none;
+-    position: absolute;
+-    inset: 100% 0 auto;
+-    max-height: var(--screen);
+-    overflow-y: auto;
+-    background: var(--cream);
+-    padding: 4px 6vw 20px;
+-    box-shadow: 0 18px 32px rgb(28 11 6 / 16%);
++    width: 100%;
++    flex-direction: column;
++    align-items: flex-end;
++    text-align: right;
++    gap: 15px;
++    padding-top: 21px;
+     font-size: 1.4rem;
+   }
+ 
+-  .site-nav ul.is-open { display: block; }
++  :root {
++    --nav: 84px;
++  }
+ 
+-  .site-nav li a {
+-    min-height: 54px;
+-    border-top: 1px solid rgb(28 11 6 / 14%);
++  .logo .mark {
++    height: 54px;
+   }
+-}
+ 
+-@media (max-width: 360px) {
+-  .logo .mark { height: 36px; }
+-  .logo .word { height: 28px; }
++  .logo .word {
++    height: 42px;
++  }
++
++  nav.open ul {
++    display: flex;
++  }
+ }
+diff --git after/src/styles/layout.css before/src/styles/layout.css
+index 37373e0..432b488 100644
+--- after/src/styles/layout.css
++++ before/src/styles/layout.css
+@@ -1,4 +1,4 @@
+-/* Route content remounts on navigation. */
++/* Route content remounts on navigation. Menu and Locations have separate headers. */
+ @media (prefers-reduced-motion: no-preference) {
+   #root > :is(header, main) {
+     animation: page-enter 250ms ease-out;
+diff --git after/src/styles/pages/about.css before/src/styles/pages/about.css
+index 5bde228..0140d44 100644
+--- after/src/styles/pages/about.css
++++ before/src/styles/pages/about.css
+@@ -1,11 +1,11 @@
+ .about {
+-  background: var(--cream);
++  background: #fff6d6;
+ }
+ 
+ .about-story {
+-  width: min(88%, 1160px);
++  width: min(88%, 1120px);
+   margin: auto;
+-  padding: var(--page-space) 0 72px;
++  padding: clamp(44px, 6vw, 88px) 0 88px;
+   display: grid;
+   align-items: center;
+   gap: 40px;
+@@ -13,7 +13,7 @@
+ 
+ .about-story h1 {
+   color: var(--red);
+-  font-size: var(--page-title);
++  font-size: clamp(3.4rem, 8vw, 6.8rem);
+   text-transform: uppercase;
+   margin: 20px 0 26px;
+ }
+@@ -37,7 +37,7 @@
+ }
+ 
+ .about-kitchen {
+-  width: min(88%, 1160px);
++  width: min(88%, 1120px);
+   margin: auto;
+   padding: clamp(36px, 5vw, 64px) 0;
+   border-top: 3px solid var(--yellow);
+@@ -56,7 +56,7 @@
+ 
+ .about-note {
+   background: #2f3469;
+-  color: var(--cream);
++  color: #fff6d6;
+   text-align: center;
+   padding: 64px 6vw;
+ }
+diff --git after/src/styles/pages/forms.css before/src/styles/pages/forms.css
+index 7cf36d7..7c32e0e 100644
+--- after/src/styles/pages/forms.css
++++ before/src/styles/pages/forms.css
+@@ -3,8 +3,8 @@
+ .form-page {
+   --bg: #2f3469;
+   position: relative;
+-  color: var(--cream);
+-  padding: var(--page-space) 6vw 104px;
++  color: #fff6d6;
++  padding: clamp(36px, 5vw, 72px) 5vw 104px;
+   background: radial-gradient(rgba(255,246,214,.065) 1.3px, transparent 1.5px) 0 0/18px 18px var(--bg);
+ }
+ 
+@@ -225,7 +225,7 @@
+   background: var(--red);
+   color: #fff;
+   border: 0;
+-  border-radius: 999px;
++  border-radius: 10px;
+   height: auto;
+   padding: 16px;
+   font: 400 1.3rem/1 Norwester,Impact,sans-serif;
+@@ -296,19 +296,19 @@
+ }
+ 
+ .complaint-page {
+-  background: var(--cream);
+-  padding: var(--page-space) 6vw 72px;
++  background: #fff6d6;
++  padding: clamp(32px, 5vw, 64px) 6vw clamp(44px, 6vw, 80px);
+ }
+ 
+ .complaint-layout {
+-  max-width: 1160px;
++  max-width: 1200px;
+   margin-inline: auto;
+ }
+ 
+ .complaint-page h1 {
+   margin-bottom: clamp(24px, 4vw, 48px);
+   color: var(--red);
+-  font-size: var(--page-title);
++  font-size: clamp(2.7rem, 6vw, 5.2rem);
+   text-transform: uppercase;
+ }
+ 
+@@ -344,7 +344,6 @@
+ }
+ 
+ .complaint-outlet-details address {
+-  display: grid;
+   font: 400 .92rem/1.55 Montserrat, system-ui, sans-serif;
+   letter-spacing: normal;
+   text-transform: none;
+@@ -398,7 +397,7 @@
+ .complaint-form .field :is(input, select, textarea) {
+   background-color: #fff;
+   border-color: #b9a88b;
+-  border-radius: 9px;
++  border-radius: 3px;
+ }
+ 
+ .complaint-form .field :is(input, select, textarea):focus {
+diff --git after/src/styles/pages/gallery.css before/src/styles/pages/gallery.css
+index ed5556d..02e0fa0 100644
+--- after/src/styles/pages/gallery.css
++++ before/src/styles/pages/gallery.css
+@@ -1,11 +1,11 @@
+ .gallery {
+-  background: var(--cream);
+-  padding: var(--page-space) 6vw 72px;
++  background: #fff6d6;
++  padding: 56px 6vw 88px;
+ }
+ 
+ .gallery h1 {
+   color: var(--red);
+-  font-size: var(--page-title);
++  font-size: clamp(3.4rem, 9vw, 6rem);
+   max-width: 1160px;
+   margin: 0 auto 32px;
+ }
+@@ -93,7 +93,7 @@ html:has(.gallery-view[open]) {
+   width: min(92vw, 860px);
+   border: 0;
+   border-radius: 16px;
+-  background: var(--cream);
++  background: #fff6d6;
+ }
+ 
+ .gallery-view::backdrop {
+diff --git after/src/styles/pages/home.css before/src/styles/pages/home.css
+index 4ca3732..7f74b69 100644
+--- after/src/styles/pages/home.css
++++ before/src/styles/pages/home.css
+@@ -1,81 +1,61 @@
+ .hero {
+   position: relative;
+-  isolation: isolate;
+-  min-height: clamp(440px, var(--screen), 900px);
+-  display: grid;
+-  align-items: end;
+-  padding: 64px max(6vw, (100vw - 1360px) / 2) clamp(40px, 8svh, 96px);
++  min-height: calc(100svh - env(safe-area-inset-top,0px));
++  display: flex;
++  align-items: flex-end;
++  padding: 8vh 5vw;
+   overflow: hidden;
+-  color: white;
++  color: #fff;
+   background: var(--ink);
+ }
+ 
+-.hero video, .hero::after {
++.hero::after {
++  content: "";
++  position: absolute;
++  inset: 0;
++  z-index: 0;
++  background: rgba(20,5,0,.5);
++}
++
++.hero video {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+-  z-index: -2;
+ }
+ 
+-.hero::after {
+-  content: "";
+-  z-index: -1;
+-  background: linear-gradient(0deg, rgb(18 5 0 / 88%), transparent 67%),
+-              linear-gradient(65deg, rgb(18 5 0 / 55%), transparent 70%);
++.hero div {
++  position: relative;
++  z-index: 1;
+ }
+ 
+ .hero h1 {
+-  font-size: clamp(2rem, 10.4vw, 7.8rem);
+-  text-transform: uppercase;
+-  color: white;
+-  line-height: .98;
+-  letter-spacing: -.015em;
+-  text-shadow: 0 3px 16px rgb(0 0 0 / 20%);
+-}
+-
+-.hero h1 span { color: var(--yellow); }
+-
+-.hero-actions {
+-  display: flex;
+-  gap: 12px;
+-  margin-top: clamp(20px, 3vw, 36px);
+-}
+-
+-.hero .hero-order, .hero-playback {
+-  background: rgb(0 0 0 / 35%);
+-  border: 2px solid white;
+-  color: white;
++  color: var(--red);
+ }
+ 
+-.hero-playback {
+-  display: grid;
+-  place-items: center;
+-  position: absolute;
+-  right: 5vw;
+-  bottom: clamp(40px, 8svh, 96px);
+-  border-width: 1px;
+-  border-radius: 50%;
++.hero p {
++  font-weight: 700;
++  font-size: clamp(1.3rem,3vw,2rem);
++  color: var(--red);
++  margin: 16px 0 24px;
+ }
+ 
+-.hero-playback svg { width: 20px; }
+-
+-.hero .btn:hover, .hero-playback:hover {
+-  background: white;
+-  color: var(--ink);
++.hero .btn {
++  background: var(--red);
++  color: var(--yellow);
+ }
+ 
+-@media (max-width: 560px) {
+-  .hero .btn { font-size: 1rem; padding: 12px 16px; }
+-  .hero-actions { gap: 8px; }
+-  .hero-playback { top: 16px; left: 6vw; bottom: auto; }
++.hero .btn:hover {
++  background: var(--yellow);
++  color: var(--red);
+ }
+ 
+ .chef {
+   background: radial-gradient(rgba(255,196,0,.22) 2px,transparent 2.5px) 0 0/14px 14px var(--red);
+   display: grid;
+   grid-template-rows: auto minmax(0,1fr);
++  min-height: var(--screen);
+   padding: 28px 6vw 0;
+   position: relative;
+   overflow: clip;
+@@ -105,7 +85,7 @@
+ }
+ 
+ .bubble blockquote {
+-  font-size: 1rem;
++  font-size: .8rem;
+   line-height: 1.5;
+   margin: 0 0 8px;
+ }
+@@ -133,7 +113,7 @@
+   letter-spacing: .06em;
+   text-transform: uppercase;
+   background: var(--yellow);
+-  color: var(--ink);
++  color: var(--red);
+   border: 2px solid var(--yellow);
+   border-radius: 56px;
+ }
+@@ -281,24 +261,6 @@
+   padding: 64px 6vw;
+ }
+ 
+-.insta-profile {
+-  display: flex;
+-  flex-wrap: wrap;
+-  align-items: center;
+-  justify-content: center;
+-  text-align: center;
+-  gap: 20px 36px;
+-  padding-block: clamp(36px, 4vw, 64px);
+-}
+-
+-.insta-profile h2 {
+-  font-size: clamp(2rem, 4vw, 3.25rem);
+-}
+-
+-.insta-profile .btn {
+-  gap: 12px;
+-}
+-
+ .insta ul {
+   display: grid;
+   grid-template-columns: repeat(4,1fr);
+@@ -310,7 +272,7 @@
+   aspect-ratio: 1;
+ }
+ 
+-.insta li a {
++.insta a {
+   display: block;
+   height: 100%;
+   background: var(--yellow);
+@@ -340,7 +302,7 @@
+   }
+ 
+   .bubble blockquote {
+-    font-size: clamp(1.2rem, 1.8vw, 1.7rem);
++    font-size: 1.1rem;
+     line-height: 1.6;
+   }
+ 
+@@ -349,8 +311,7 @@
+   }
+ 
+   .bubble {
+-    grid-area: 1/1;
+-    margin: 0;
++    margin: 0 0 80px;
+     padding: 48px;
+   }
+ 
+@@ -363,6 +324,10 @@
+     clip-path: polygon(0 0,100% 100%,0 55%);
+   }
+ 
++  .bubble {
++    grid-area: 1/1;
++  }
++
+   .photo img {
+     position: static;
+     right: auto;
+@@ -380,14 +345,14 @@
+     grid-area: 1/2/3/3;
+     width: calc(100% + 96px);
+     margin: 0 0 0 -96px;
+-    height: clamp(420px, 40vw, 620px);
++    height: calc(var(--screen) - 28px);
+     align-self: end;
+     justify-self: stretch;
+   }
+ 
+   .menu-btn {
+     grid-area: 2/1;
+-    justify-self: center;
++    align-self: start;
+     margin-bottom: 56px;
+   }
+ }
+@@ -398,11 +363,25 @@
+   position: relative;
+   text-align: center;
+   color: #fff6d6;
+-  padding: 44px 6vw 56px;
++  padding: 64px 6vw 96px;
+   background: radial-gradient(rgba(255,246,214,.1) 1.6px,transparent 1.8px) 0 0/16px 16px #2f3469;
+   overflow: hidden;
+ }
+ 
++.promo::after {
++  content: "";
++  position: absolute;
++  left: 0;
++  right: 0;
++  height: 36px;
++  pointer-events: none;
++}
++
++.promo::after {
++  bottom: -1px;
++  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='36'%20viewBox='0%200%20160%2036'%3E%3Cpath%20fill='%23ffffff'%20d='M0%2036H160V18C133%200%20107%200%2080%2018C53%2036%2027%2036%200%2018Z'/%3E%3C/svg%3E") 0 100%/160px 36px repeat-x;
++}
++
+ .promo-grid {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+@@ -426,7 +405,7 @@
+ .promo h2 {
+   color: var(--yellow);
+   font-size: clamp(2.6rem,8vw,5rem);
+-  margin: 12px 0 20px;
++  margin: 12px 0 8px;
+   text-shadow: 0 4px 0 rgba(0,0,0,.25);
+ }
+ 
+@@ -448,7 +427,7 @@
+   position: absolute;
+   left: 50%;
+   top: 50%;
+-  width: 112%;
++  width: 124%;
+   max-width: none;
+   transform: translate(-50%,-52%) rotate(-4deg);
+   filter: drop-shadow(0 14px 16px rgba(0,0,0,.4));
+@@ -493,6 +472,14 @@ figcaption span {
+     grid-column: auto;
+     order: 0;
+   }
++
++  .promo-grid figure:first-child {
++    margin-left: -10vw;
++  }
++
++  .promo-grid figure:last-child {
++    margin-right: -10vw;
++  }
+ }
+ 
+ /* How we make our shawarmas special */
+@@ -500,10 +487,19 @@ figcaption span {
+ .special {
+   background: #231f20;
+   color: #fff6d6;
+-  padding: clamp(48px, 6vw, 84px) 6vw;
++  padding: 88px 6vw 96px;
+   overflow: hidden;
+ }
+ 
++.outline {
++  font: 400 clamp(3rem,9vw,6.5rem)/1 Norwester,Impact,sans-serif;
++  letter-spacing: .02em;
++  text-align: center;
++  color: var(--red);
++  max-width: 1100px;
++  margin: 0 auto 72px;
++}
++
+ .special-grid {
+   display: grid;
+   gap: 56px;
+@@ -560,7 +556,7 @@ figcaption span {
+   left: -50px;
+ }
+ 
+-.special-text h2 {
++.special-text h3 {
+   font: 400 clamp(2.2rem,5vw,3.2rem)/1 Norwester,Impact,sans-serif;
+   color: #fff;
+   text-transform: uppercase;
+@@ -581,6 +577,17 @@ figcaption span {
+   max-width: 34em;
+ }
+ 
++.special-link {
++  color: var(--yellow);
++  font-weight: 700;
++  text-decoration: underline;
++  text-underline-offset: 0.22em;
++}
++
++.special-link:hover {
++  color: white;
++}
++
+ @media(min-width:861px) {
+   .special-grid {
+     grid-template-columns: 1fr 1fr;
+diff --git after/src/styles/pages/locations.css before/src/styles/pages/locations.css
+index 24bd693..9cea515 100644
+--- after/src/styles/pages/locations.css
++++ before/src/styles/pages/locations.css
+@@ -1,116 +1,127 @@
+-.loc-page {
+-  background: var(--cream);
+-  padding: var(--page-space) 6vw 72px;
++/* Locations page */
++
++.loc-hero {
++  display: flex;
++  justify-content: center;
++  align-items: flex-end;
++  gap: 2vw;
++  padding-top: 56px;
++  min-height: 38vh;
++  overflow: hidden;
++  background: radial-gradient(rgba(227,18,31,.2) 2px,transparent 2.3px) 0 0/16px 16px var(--yellow);
++}
++
++.loc-hero img {
++  width: min(46%,440px);
++  height: auto;
++  margin-bottom: -4%;
++  filter: drop-shadow(0 14px 16px rgba(0,0,0,.3));
+ }
+ 
+-.loc-page h1, .loc-page ul {
+-  max-width: 1160px;
+-  margin-inline: auto;
++.loc-page {
++  background: #fff6d6;
++  padding: 56px 6vw 88px;
+ }
+ 
+ .loc-page h1 {
+   color: var(--red);
+-  font-size: var(--page-title);
+-  margin-bottom: 32px;
++  font-size: clamp(3.4rem,9vw,6rem);
++  max-width: 640px;
++  margin: 0 auto 40px;
+ }
+ 
+ .loc-page ul {
+   display: grid;
+-  gap: 48px clamp(24px, 4vw, 52px);
++  gap: 64px;
++  max-width: 640px;
++  margin: 0 auto;
+ }
+ 
+-@media (min-width: 800px) {
+-  .loc-page ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++.loc-img {
++  aspect-ratio: 3/2;
++  border-radius: 16px;
++  display: grid;
++  place-items: center;
++  overflow: hidden;
+ }
+ 
+-.loc-page li {
+-  display: flex;
+-  flex-direction: column;
++.loc-img.yellow {
++  background: var(--yellow);
+ }
+ 
+-.loc-img {
+-  aspect-ratio: 2 / 1;
+-  border-radius: 16px;
+-  overflow: hidden;
+-  position: relative;
++.loc-img.red {
++  background: var(--red);
++}
++
++.loc-img.blue {
++  background: #2f3469;
+ }
+ 
+-.loc-img.yellow { background: var(--yellow); }
+-.loc-img.red { background: var(--red); }
+-.loc-img.blue { background: #2f3469; }
++.loc-img img {
++  width: 82%;
++  filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
++}
+ 
+-.loc-outlet-photo {
+-  position: absolute;
++.loc-img .loc-outlet-photo {
+   width: 100%;
+   height: 100%;
++  min-height: 0;
+   object-fit: cover;
+   object-position: center 70%;
++  filter: none;
+ }
+ 
+-.loc-page h2 {
+-  font-size: clamp(2rem, 3vw, 2.6rem);
+-  margin: 20px 0 10px;
++.loc h2,.loc-page h2 {
++  font: 400 clamp(1.7rem,3.4vw,2.2rem)/1.05 Norwester,Impact,sans-serif;
+   color: var(--ink);
+   text-transform: uppercase;
++  letter-spacing: .03em;
++  margin-top: 24px;
++  padding-bottom: 12px;
++  border-bottom: 4px solid var(--red);
+ }
+ 
+-.loc-page address {
+-  display: grid;
+-  font: inherit;
+-  font-size: 1rem;
+-  line-height: 1.55;
+-}
+-
+-.loc-page .hours {
+-  margin-top: 8px;
+-  color: #6b4a38;
+-  font-size: .95rem;
+-}
+-
+-.loc-actions {
++.loc-row {
+   display: flex;
+-  align-items: center;
+-  flex-wrap: wrap;
+-  gap: 4px 20px;
+-  padding-top: 18px;
+-  margin-top: auto;
++  justify-content: space-between;
++  align-items: flex-start;
++  gap: 16px;
++  margin-top: 20px;
+ }
+ 
+-.loc-actions a {
+-  display: inline-flex;
+-  align-items: center;
+-  min-height: 44px;
+-  gap: 8px;
++address {
++  font: 400 1.4rem/1.4 Norwester,Impact,sans-serif;
++  color: var(--ink);
++  text-transform: uppercase;
++  letter-spacing: .03em;
++  display: grid;
+ }
+ 
+-.loc-actions .btn {
++.map {
++  flex: none;
+   background: var(--red);
+-  color: white;
+-  padding: 12px 16px;
+-  font-size: 1.05rem;
++  color: #fff;
++  font: 400 1.5rem/1 Norwester,Impact,sans-serif;
++  text-transform: uppercase;
++  padding: 16px 26px;
++  border-radius: 56px;
++  transition: background .2s;
+ }
+ 
+-.loc-actions svg {
+-  width: 18px;
+-  fill: none;
+-  stroke: currentColor;
+-  stroke-width: 2;
+-  stroke-linejoin: round;
++.map:hover {
++  background: var(--ink);
+ }
+ 
+-.loc-actions .tel {
++.tel {
++  display: block;
++  margin-top: 16px;
+   color: var(--red);
+-  font-size: .95rem;
+-  font-weight: 700;
++  font: 400 1.7rem/1 Norwester,Impact,sans-serif;
++  letter-spacing: .05em;
+ }
+ 
+-.loc-actions .tel:hover {
+-  text-decoration: underline;
+-  text-underline-offset: 4px;
+-}
+-
+-@media (max-width: 390px) {
+-  .loc-actions { column-gap: 12px; }
+-  .loc-actions .tel { font-size: .875rem; }
+-  .loc-actions .btn { padding-inline: 12px; }
++.hours {
++  margin-top: 8px;
++  color: #6b4a38;
++  font-size: .95rem;
+ }
+diff --git after/src/styles/pages/menu.css before/src/styles/pages/menu.css
+index be322ec..9f80bd1 100644
+--- after/src/styles/pages/menu.css
++++ before/src/styles/pages/menu.css
+@@ -1,168 +1,152 @@
+-﻿.menu-page {
+-  background: var(--cream);
+-  padding: var(--page-space) 6vw 72px;
+-}
+-
+-.menu-hero, .menu-layout {
+-  max-width: 1160px;
+-  margin-inline: auto;
+-}
++/* Menu page */
+ 
+ .menu-hero {
+-  display: flex;
++  background: radial-gradient(rgba(255,196,0,.22) 2px,transparent 2.5px) 0 0/14px 14px var(--red);
++  color: #fff;
++  display: grid;
++  gap: 24px;
+   align-items: center;
+-  flex-wrap: wrap;
+-  justify-content: space-between;
+-  gap: 14px;
+-  margin-bottom: 24px;
++  padding: 56px 6vw 0;
++  overflow: hidden;
+ }
+ 
+ .menu-hero h1 {
+-  color: var(--red);
+-  font-size: var(--page-title);
++  font-size: clamp(4rem,12vw,9rem);
+ }
+ 
+-.legend, .legend li {
+-  display: flex;
+-  align-items: center;
++.menu-hero p {
++  margin: 12px 0;
++  font-weight: 600;
++}
++
++.eyebrow {
++  color: var(--yellow);
++  text-transform: uppercase;
++  letter-spacing: .2em;
++  font-size: .85rem;
+ }
+ 
+ .legend {
+-  gap: 8px 16px;
++  display: flex;
+   flex-wrap: wrap;
+-  font-size: .85rem;
+-  font-weight: 600;
++  gap: 8px 20px;
++  margin-top: 20px;
++  font-size: .9rem;
++}
++
++.legend li {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++}
++
++.spit {
++  width: min(60%,260px);
++  justify-self: center;
++  margin-bottom: -6px;
+ }
+ 
+ .tag {
+-  width: 18px;
+-  height: 18px;
++  width: 20px;
++  height: 20px;
++  flex: none;
+   fill: none;
+   stroke: currentColor;
+   stroke-width: 2;
+   stroke-linejoin: round;
+   stroke-linecap: round;
+-  vertical-align: -2px;
++  vertical-align: -4px;
+   margin-left: 8px;
+ }
+ 
+-.legend .tag { margin: 0 6px 0 0; }
+-.tag-spicy { color: var(--red); fill: currentColor; }
+-.tag-veg { color: #287537; }
+-.tag-best { color: #ac6200; fill: currentColor; }
++.legend .tag {
++  margin: 0;
++  stroke: var(--yellow);
++}
+ 
+-.menu-categories {
+-  background: var(--cream);
+-  position: sticky;
+-  top: calc(var(--nav) + env(safe-area-inset-top, 0px));
+-  z-index: 2;
+-  padding-block: 10px;
++.tag-spicy {
++  color: var(--red);
++  fill: var(--red);
+ }
+ 
+-.menu-categories ul { display: none; }
++.tag-veg {
++  color: #2e8b3d;
++}
+ 
+-.menu-categories select {
+-  display: block;
+-  width: 100%;
+-  padding-inline: 16px;
+-  height: 48px;
+-  font: 400 1.15rem/1 Norwester, Impact, sans-serif;
+-  text-transform: uppercase;
+-  background: var(--yellow);
+-  border: 0;
+-  border-radius: 10px;
+-  color: var(--ink);
+-  cursor: pointer;
++.tag-best {
++  color: #e8a200;
++  fill: #e8a200;
+ }
+ 
+-.menu-categories option { background: white; }
++.menu-page {
++  background: #fff6d6;
++  padding: 64px 6vw 80px;
++}
+ 
+ .cat {
+-  margin: 20px 0 44px;
+-  scroll-margin-top: 84px;
++  max-width: 920px;
++  margin: 0 auto 56px;
+ }
+ 
+ .cat-head {
+   display: flex;
+   align-items: center;
+-  gap: 18px;
+-  margin-bottom: 10px;
+-}
+-
+-.cat h2 {
+-  color: var(--red);
+-  font-size: clamp(1.9rem, 4vw, 3rem);
++  gap: 16px;
+ }
+ 
+ .cat-head span {
+   flex: 1;
+-  height: 3px;
++  height: 4px;
++  border-radius: 4px;
+   background: var(--red);
+ }
+ 
++.note {
++  color: #6b4a38;
++  margin: 4px 0 24px;
++  font-size: .95rem;
++}
++
+ .cat li {
+-  padding-block: 16px;
+-  border-bottom: 1px solid rgb(78 46 17 / 18%);
++  margin-bottom: 22px;
+ }
+ 
+ .row {
+   display: flex;
+-  justify-content: space-between;
+   align-items: baseline;
+-  gap: 12px;
+-  line-height: 1.25;
++  gap: 10px;
+ }
+ 
+-.name, .price {
+-  font: 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.2 Norwester, Impact, sans-serif;
++.name {
++  font: 400 clamp(1.3rem,3vw,1.75rem)/1.1 Norwester,Impact,sans-serif;
++  color: var(--ink);
++  text-transform: uppercase;
++  letter-spacing: .03em;
++}
++
++.dots {
++  flex: 1;
++  border-bottom: 3px dotted var(--red);
++  opacity: .5;
++  transform: translateY(-5px);
+ }
+ 
+ .price {
++  font: 400 clamp(1.3rem,3vw,1.75rem)/1 Norwester,Impact,sans-serif;
+   color: var(--red);
+-  text-align: right;
+-  flex: none;
+-  max-width: 48%;
+-  text-wrap: balance;
+ }
+ 
+-.cat p {
+-  color: #623e29;
+-  max-width: 62ch;
+-  font-size: .93rem;
+-  line-height: 1.55;
+-  margin-top: 5px;
++.cat li p {
++  color: #6b4a38;
++  font-size: .95rem;
+ }
+ 
+-@media (min-width: 861px) {
+-  .menu-layout {
+-    display: grid;
+-    grid-template-columns: 230px minmax(0, 1fr);
+-    align-items: start;
+-    gap: clamp(36px, 6vw, 88px);
++@media(min-width:861px) {
++  .menu-hero {
++    grid-template-columns: 1.3fr 1fr;
+   }
+ 
+-  .menu-categories { padding-top: 16px; }
+-  .menu-categories select { display: none; }
+-
+-  .menu-categories ul {
+-    display: grid;
+-    max-height: calc(var(--screen) - 36px);
+-    overflow-y: auto;
+-    scrollbar-width: thin;
+-  }
+-
+-  .menu-categories a {
+-    display: block;
+-    padding: clamp(8px, 1.4svh, 12px) 16px;
+-    border-radius: 9px;
+-    font: 400 1.12rem/1.2 Norwester, Impact, sans-serif;
+-    text-transform: uppercase;
+-    letter-spacing: .025em;
++  .spit {
++    width: 260px;
+   }
+-
+-  .menu-categories a:hover { color: var(--red); }
+-  .menu-categories a[aria-current] { background: var(--yellow); color: var(--ink); }
+-  .menu-categories a:focus-visible { outline-offset: -3px; }
+-
+-  .cat { scroll-margin-top: 24px; }
+ }
+diff --git after/src/styles/pages/process.css before/src/styles/pages/process.css
+index ce86dfd..081f5b8 100644
+--- after/src/styles/pages/process.css
++++ before/src/styles/pages/process.css
+@@ -2,8 +2,8 @@
+ 
+ .proc-page {
+   --process-width: 1160px;
+-  background: var(--cream);
+-  padding: var(--page-space) 6vw 72px;
++  background: #fff6d6;
++  padding: 64px 6vw 96px;
+ }
+ 
+ .proc-head {
+@@ -17,7 +17,7 @@
+ 
+ .proc-head h1 {
+   color: var(--red);
+-  font-size: var(--page-title);
++  font-size: clamp(3.4rem,9vw,6rem);
+   margin: 10px 0 14px;
+ }
+ 
+@@ -47,7 +47,7 @@
+   align-content: center;
+   gap: 8px;
+   text-align: center;
+-  color: var(--cream);
++  color: #fff6d6;
+   background: linear-gradient(#1c0b0699, #1c0b06cc), url("../../assets/stand.webp") center 40% / cover;
+ }
+ 
+@@ -108,7 +108,7 @@
+ .proc-img svg {
+   width: 38%;
+   fill: none;
+-  stroke: var(--cream);
++  stroke: #fff6d6;
+   stroke-width: 1;
+   stroke-linecap: round;
+   stroke-linejoin: round;
