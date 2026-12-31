@@ -8,13 +8,6 @@ export const links = [
   ['Locations', '/locations'],
   ['Franchise', '/franchise'],
 ]
-// SAMPLE reviews. Replace with real ones before launch.
-export const reviews = [
-  { name: 'Sample reviewer 1', stars: 5, text: 'Placeholder for a real review about the chicken shawarma.' },
-  { name: 'Sample reviewer 2', stars: 4, text: 'Placeholder for a real review about the service.' },
-  { name: 'Sample reviewer 3', stars: 5, text: 'Placeholder for a real review about the garlic sauce.' },
-  { name: 'Sample reviewer 4', stars: 5, text: 'Placeholder for a real review about the portions.' },
-]
 // Optional fallback posts. Give each post an id, image URL and Instagram permalink.
 export const instagram = {
   url: 'https://www.instagram.com/shawarmadaddy/',
