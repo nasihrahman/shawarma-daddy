@@ -15,10 +15,10 @@ export const reviews = [
   { name: 'Sample reviewer 3', stars: 5, text: 'Placeholder for a real review about the garlic sauce.' },
   { name: 'Sample reviewer 4', stars: 5, text: 'Placeholder for a real review about the portions.' },
 ]
-// Replace with the real Instagram profile. Add an `image` (e.g. 'insta/1.jpg' in public/) and `href` to each post.
+// Optional fallback posts. Give each post an id, image URL and Instagram permalink.
 export const instagram = {
-  url: 'https://www.instagram.com/',
-  posts: Array.from({ length: 12 }, (_, i) => ({ id: i, image: '', href: 'https://www.instagram.com/' })),
+  url: 'https://www.instagram.com/shawarmadaddy/',
+  posts: [],
 }
 
 // Blue "classics" section. Swap names, notes or photos here.

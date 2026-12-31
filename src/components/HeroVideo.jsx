@@ -11,7 +11,7 @@ export default function HeroVideo() {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const update = () => {
-      const src = mobile.matches ? '/mbhero.mp4' : '/hero.mp4'
+      const src = mobile.matches ? '/heromb.mp4' : '/hero.mp4'
       if (video.getAttribute('src') !== src) video.src = src
 
       if (motion.matches) {

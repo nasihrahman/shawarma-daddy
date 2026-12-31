@@ -5,7 +5,7 @@
   align-items: flex-end;
   padding: 8vh 5vw;
   overflow: hidden;
-  color: #fff;
+  color: var(--nav-light);
   background: var(--ink);
 }
 
@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: rgba(20,5,0,.5);
+  background: rgba(20,5,0,.61);
 }
 
 .hero video {
@@ -37,18 +37,18 @@
 .hero p {
   font-weight: 700;
   font-size: clamp(1.3rem,3vw,2rem);
-  color: var(--red);
   margin: 16px 0 24px;
 }
 
 .hero .btn {
-  background: var(--red);
-  color: var(--yellow);
+  background: transparent;
+  color: var(--nav-light);
+  border: 2px solid currentColor;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
 }
 
-.hero .btn:hover {
-  background: var(--yellow);
-  color: var(--red);
+.hero .btn:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 1px currentColor;
 }
 
 .chef {
@@ -272,7 +272,7 @@
   aspect-ratio: 1;
 }
 
-.insta a {
+.insta li a {
   display: block;
   height: 100%;
   background: var(--yellow);
@@ -280,6 +280,10 @@
 
 .insta li:nth-child(even) a {
   background: var(--red);
+}
+
+.insta-follow {
+  margin-top: 24px;
 }
 
 .insta img {
