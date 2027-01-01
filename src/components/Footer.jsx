@@ -17,7 +17,7 @@ export default function Footer() {
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
           </svg>
         </a>
-        <a href="https://www.facebook.com/search/pages/?q=Shawarma%20Daddy" aria-label="Find Shawarma Daddy on Facebook">
+        <a href="https://www.facebook.com/shawarmadaddy/" aria-label="Shawarma Daddy on Facebook">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M14 22v-9h3l.5-3.5H14V7.25c0-1.02.28-1.75 1.75-1.75h1.9V2.37c-.33-.04-1.46-.14-2.77-.14-2.75 0-4.63 1.68-4.63 4.76V9.5H7.3V13h2.95v9H14z" />
           </svg>

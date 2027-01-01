@@ -23,7 +23,7 @@ const Hero = () => (
 const Chef = () => (
   <section className="chef" id="chef">
     <div className="bubble">
-      <blockquote>“At Shawarma Daddy, every dish tells a story rooted in my Syrian heritage and the rich culinary traditions of Kerala. Inspired by my great-grandfather’s recipes, passed down through 150 years of family tradition, I bring together authentic Syrian flavours and the bold, aromatic spices of Kerala masala. It’s a blend of two food cultures, crafted with passion and served with love. Every bite is a taste of my family’s legacy and the beautiful harmony of Syria and Kerala.”</blockquote>
+      <blockquote>“At Shawarma Daddy, my cooking brings together my Syrian heritage and the flavours of Kerala. My grandfather was a cook, and the knowledge he passed down shaped the way I work with spices and build flavour. Today, I carry that experience into my own kitchen, bringing the Syrian flavours I grew up with together with the spices of Kerala masala.”</blockquote>
       <p>Chef Marwan, Shawarma Daddy</p>
     </div>
     <Link className="btn menu-btn" href="/menu">View menu</Link>

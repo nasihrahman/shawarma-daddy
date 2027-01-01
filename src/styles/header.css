@@ -151,6 +151,10 @@ nav a[aria-current="page"] {
 }
 
 @media(max-width:1000px) {
+  nav {
+    padding-bottom: 12px;
+  }
+
   .menu {
     display: block;
   }
@@ -160,7 +164,7 @@ nav a[aria-current="page"] {
   }
 
   :root {
-    --nav: 78px;
+    --nav: 85px;
   }
 
   .logo .mark {

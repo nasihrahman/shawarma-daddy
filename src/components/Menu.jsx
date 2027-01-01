@@ -54,7 +54,7 @@ export default function Menu() {
         <div>
           <p className="eyebrow">Fresh off the spit</p>
           <h1>Our menu</h1>
-          <p>Marinated overnight, carved to order, wrapped warm.</p>
+          {/* <p>Marinated overnight, carved to order, wrapped warm.</p> */}
           <ul className="legend">
             {Object.keys(tagInfo).map(id => <li key={id}><Tag id={id} />{tagInfo[id].label}</li>)}
           </ul>
