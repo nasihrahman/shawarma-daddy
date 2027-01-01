@@ -79,7 +79,7 @@
 }
 
 .menu-page {
-  background: #fff6d6;
+  background: var(--brand-light);
   padding: 64px 6vw 80px;
 }
 

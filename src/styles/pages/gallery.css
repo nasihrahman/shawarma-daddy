@@ -1,5 +1,5 @@
 .gallery {
-  background: #fff6d6;
+  background: var(--brand-light);
   padding: 56px 6vw 88px;
 }
 
@@ -93,7 +93,7 @@ html:has(.gallery-view[open]) {
   width: min(92vw, 860px);
   border: 0;
   border-radius: 16px;
-  background: #fff6d6;
+  background: var(--brand-light);
 }
 
 .gallery-view::backdrop {

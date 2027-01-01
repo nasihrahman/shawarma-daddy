@@ -17,7 +17,7 @@ const Tag = ({ id }) => (
 // Hand-drawn rotisserie cone, used instead of a photo.
 const Rotisserie = () => (
   <svg className="spit" viewBox="0 0 260 340" aria-hidden="true">
-    <line x1="130" y1="14" x2="130" y2="326" stroke="#fff6d6" strokeWidth="6" strokeLinecap="round" />
+    <line x1="130" y1="14" x2="130" y2="326" stroke="var(--brand-light)" strokeWidth="6" strokeLinecap="round" />
     {Array.from({ length: 9 }, (_, i) => (
       <ellipse key={i} cx="130" cy={74 + i * 26} rx={92 - i * 7} ry="17" fill={['#a8480c', '#c7651a', '#8a3a0c'][i % 3]} />
     ))}

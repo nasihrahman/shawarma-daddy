@@ -6,7 +6,7 @@
 
 :root {
   --nav: 88px;
-  --nav-light: #FFF6D6;
+  --brand-light: #FFFCF7; /* Original cream: #FFF6D6 */
   --nav-shadow: 0 8px 16px rgba(0,0,0,.22);
   --screen: calc(100svh - var(--nav) - env(safe-area-inset-top,0px));
   --yellow: #ffc400;

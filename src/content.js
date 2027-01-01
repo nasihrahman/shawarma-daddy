@@ -28,11 +28,11 @@ export const classics = {
 }
 
 // "How we make our shawarmas special" section. Edit the wording here.
-import stand from './assets/stand.webp'
+import stand from './assets/stand.png'
 export const special = {
   outline: 'Shawarma Made with Passion',
   title: 'The Shawarma Daddy way',
-  sub: 'Slow-roasted, hand-carved, rolled fresh',
+  // sub: 'Slow-roasted, hand-carved, rolled fresh',
   text: 'Our chef inherited a 150-year-old shawarma recipe that his great-grandfather passed down through the family. Today, he blends the Syrian spices of that recipe with Kerala masala to marinate the chicken. We stack it by hand, slow-roast it over live fire and carve it to order, then wrap it in warm flatbread with our signature garlic sauce.',
   image: stand,
 }

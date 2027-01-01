@@ -3,9 +3,9 @@
 .form-page {
   --bg: #2f3469;
   position: relative;
-  color: #fff6d6;
+  color: var(--brand-light);
   padding: clamp(36px, 5vw, 72px) 5vw 104px;
-  background: radial-gradient(rgba(255,246,214,.065) 1.3px, transparent 1.5px) 0 0/18px 18px var(--bg);
+  background: radial-gradient(color-mix(in srgb, var(--brand-light) 6.5%, transparent) 1.3px, transparent 1.5px) 0 0/18px 18px var(--bg);
 }
 
 .form-page.charcoal {
@@ -296,7 +296,7 @@
 }
 
 .complaint-page {
-  background: #fff6d6;
+  background: var(--brand-light);
   padding: clamp(32px, 5vw, 64px) 6vw clamp(44px, 6vw, 80px);
 }
 

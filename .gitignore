@@ -28,3 +28,6 @@ Thumbs.db
 
 # Vercel local settings
 .vercel/
+
+# Local project context
+/PROJECT_CONTEXT.md

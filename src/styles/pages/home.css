@@ -5,7 +5,7 @@
   align-items: flex-end;
   padding: 8vh 5vw;
   overflow: hidden;
-  color: var(--nav-light);
+  color: var(--brand-light);
   background: var(--ink);
 }
 
@@ -42,7 +42,7 @@
 
 .hero .btn {
   background: transparent;
-  color: var(--nav-light);
+  color: var(--brand-light);
   border: 2px solid currentColor;
   text-shadow: 0 1px 8px rgba(0,0,0,.55);
 }
@@ -199,7 +199,7 @@
   position: relative;
   flex: 0 0 min(85%,340px);
   scroll-snap-align: start;
-  background: #fff6d6;
+  background: var(--brand-light);
   border-top: 5px solid var(--yellow);
   border-radius: 20px;
   padding: 28px 26px 24px;
@@ -261,7 +261,7 @@
 }
 
 .insta {
-  background: #fff6d6;
+  background: var(--brand-light);
   padding: 64px 6vw;
 }
 
@@ -370,9 +370,9 @@
 .promo {
   position: relative;
   text-align: center;
-  color: #fff6d6;
+  color: var(--brand-light);
   padding: 64px 6vw 96px;
-  background: radial-gradient(rgba(255,246,214,.1) 1.6px,transparent 1.8px) 0 0/16px 16px #2f3469;
+  background: radial-gradient(color-mix(in srgb, var(--brand-light) 10%, transparent) 1.6px,transparent 1.8px) 0 0/16px 16px #2f3469;
   overflow: hidden;
 }
 
@@ -426,8 +426,8 @@
   position: relative;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(255,246,214,.1);
-  border: 2px solid rgba(255,246,214,.3);
+  background: color-mix(in srgb, var(--brand-light) 10%, transparent);
+  border: 2px solid color-mix(in srgb, var(--brand-light) 30%, transparent);
 }
 
 .disc img {
@@ -494,7 +494,7 @@ figcaption span {
 
 .special {
   background: #231f20;
-  color: #fff6d6;
+  color: var(--brand-light);
   padding: 88px 6vw 96px;
   overflow: hidden;
 }
@@ -576,7 +576,7 @@ figcaption span {
   color: var(--yellow);
   margin: 12px 0 18px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255,246,214,.5);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-light) 50%, transparent);
   max-width: 20em;
 }
 

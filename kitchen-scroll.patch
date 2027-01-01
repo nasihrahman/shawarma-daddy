@@ -1,0 +1,502 @@
+diff --git a/src/components/Process.jsx b/src/components/Process.jsx
+index 1c02ee8..2f9815f 100644
+--- a/src/components/Process.jsx
++++ b/src/components/Process.jsx
+@@ -1,49 +1,114 @@
+-import Image from 'next/image'
++'use client'
++
+ import Link from 'next/link'
+-import { processVideoEmbedUrl, steps } from '../process'
++import { useEffect, useRef } from 'react'
++import { steps } from '../process'
++
++function ease(value) {
++  const t = Math.max(0, Math.min(1, value))
++  return t * t * (3 - 2 * t)
++}
+ 
+ export default function Process() {
++  const story = useRef(null)
++
++  useEffect(() => {
++    const mobile = window.matchMedia('(max-width: 860px)')
++    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
++    const scenes = Array.from(story.current.children, section => ({
++      section,
++      card: section.querySelector('.proc-card'),
++      video: section.querySelector('video'),
++    }))
++    let frame = 0
++    let playing = null
++
++    function update() {
++      frame = 0
++      const style = getComputedStyle(scenes[0].card)
++      if (style.position !== 'sticky') return
++
++      const top = parseFloat(style.top)
++      const height = scenes[0].card.offsetHeight
++      const bounds = scenes.map(({ section }) => section.getBoundingClientRect())
++      let next = null
++
++      scenes.forEach(({ card, video }, index) => {
++        // Each section overlaps the next by one screen while its card is pinned.
++        const end = bounds[index + 1]?.top ?? bounds[index].bottom
++        const travel = end - bounds[index].top - height
++        const progress = (top - bounds[index].top) / travel
++        const title = ease((progress - 0.05) / 0.36)
++        const copy = ease((progress - 0.4) / 0.12)
++        const reveal = ease((progress - 0.55) / 0.35)
++        // Load the clip while its title enters, before the reveal begins.
++        if (bounds[index].top <= window.innerHeight && end > top && video.preload !== 'auto') {
++          video.preload = 'auto'
++        }
++        card.style.setProperty('--center', 1 - title)
++        card.style.setProperty('--copy', copy)
++        card.style.setProperty('--reveal', reveal)
++        if (reveal > 0 && end > top + height * 0.45) next = video
++      })
++
++      if (playing === next) return
++      playing?.pause()
++      playing = next
++      playing?.play().catch(() => {
++        // A browser that blocks muted autoplay can still show the first frame.
++      })
++    }
++
++    function scheduleUpdate() {
++      if (!frame) frame = requestAnimationFrame(update)
++    }
++
++    function configure() {
++      playing = null
++      scenes.forEach(({ video }, index) => {
++        const step = steps[index]
++        const src = mobile.matches && step.mobileVideo ? step.mobileVideo : step.video
++        video.pause()
++        video.preload = reduced.matches ? 'metadata' : 'none'
++        if (video.getAttribute('src') !== src) video.src = src
++      })
++      scheduleUpdate()
++    }
++
++    configure()
++    mobile.addEventListener('change', configure)
++    reduced.addEventListener('change', configure)
++    window.addEventListener('scroll', scheduleUpdate, { passive: true })
++    window.addEventListener('resize', scheduleUpdate)
++    return () => {
++      cancelAnimationFrame(frame)
++      mobile.removeEventListener('change', configure)
++      reduced.removeEventListener('change', configure)
++      window.removeEventListener('scroll', scheduleUpdate)
++      window.removeEventListener('resize', scheduleUpdate)
++    }
++  }, [])
++
+   return (
+     <main className="proc-page">
+-      <header className="proc-head">
+-        <p className="kicker">Behind the Flavour</p>
+-        <h1>Syria Meets India in Every Bite</h1>
+-        <p>Our chef brings Syrian spices and Kerala masala together in a family recipe passed down for generations.</p>
+-      </header>
+-      {/* Uncomment after replacing the sample link in src/process.js. */}
+-      {/*
+-      <div className="proc-video">
+-        {processVideoEmbedUrl ? (
+-          <iframe
+-            src={processVideoEmbedUrl}
+-            title="How we make our shawarma at Shawarma Daddy"
+-            loading="lazy"
+-            allow="encrypted-media; picture-in-picture"
+-            allowFullScreen
+-          />
+-        ) : (
+-          <div className="proc-preview">
+-            <p>Behind the scenes</p>
+-            <h2>Video coming soon</h2>
+-          </div>
+-        )}
++      <div className="proc-stack">
++        <header className="proc-head">
++          <p className="kicker">Our Kitchen</p>
++          <h1>How We Keep Our Flavour Consistent</h1>
++          <p>At Shawarma Daddy, we serve shawarma with the same signature taste, consistent quality, and high food safety standards at every outlet.</p>
++        </header>
++        <ol ref={story} className="proc-story">
++          {steps.map(step => (
++            <li key={step.title}>
++              <div className="proc-card">
++                <h2>{step.title}</h2>
++                <p>{step.text}</p>
++                <video muted loop playsInline disablePictureInPicture preload="none" aria-label={step.title} />
++              </div>
++            </li>
++          ))}
++        </ol>
+       </div>
+-      */}
+-      <ul>
+-        {steps.map((s, i) => (
+-          <li key={s.title} className={i % 2 ? 'flip' : ''}>
+-            <div className="proc-text">
+-              <h2>{s.title}</h2>
+-              <p>{s.text}</p>
+-            </div>
+-            <div className={`proc-img ${s.tone || ''}`}>
+-              {s.image && <Image sizes="(max-width: 860px) 94vw, 600px" className="photo-fill" src={s.image} alt={s.alt} loading="lazy" />}
+-              {s.cutout && <img className="cutout" src={s.cutout.src} alt={s.alt} loading="lazy" />}
+-              {s.icon && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>}
+-            </div>
+-          </li>
+-        ))}
+-      </ul>
+       <Link className="btn back" href="/menu">See the menu</Link>
+     </main>
+   )
+diff --git a/src/process.js b/src/process.js
+index cbe228e..8ad8b09 100644
+--- a/src/process.js
++++ b/src/process.js
+@@ -1,58 +1,33 @@
+-import shami from './assets/shami.webp'
+-import legacyChef from './assets/legacy-chef.webp'
+-import specialSauce from './assets/special-sauce.webp'
+-
+-// Paste a YouTube watch, share, or embed link here. Leave blank for the placeholder.
+-const processVideoUrl = 'https://www.youtube.com/watch?v=DTGPI0VVr7Y'
+-
+-function youtubeEmbedUrl(link) {
+-  if (!link) return ''
+-  let url
+-  try {
+-    url = new URL(link)
+-  } catch {
+-    return ''
+-  }
+-
+-  const host = url.hostname.replace(/^(www|m)\./, '')
+-  if (!['youtube.com', 'youtube-nocookie.com', 'youtu.be'].includes(host)) return ''
+-
+-  const [, type, pathId] = url.pathname.split('/')
+-  let id
+-  if (host === 'youtu.be') id = type
+-  else if (type === 'watch') id = url.searchParams.get('v')
+-  else if (['embed', 'shorts', 'live'].includes(type)) id = pathId
+-
+-  return /^[\w-]{11}$/.test(id || '') ? `https://www.youtube-nocookie.com/embed/${id}` : ''
+-}
+-
+-export const processVideoEmbedUrl = youtubeEmbedUrl(processVideoUrl)
+-
++// Paths are relative to public/. Omit mobileVideo to use one clip at every width.
+ export const steps = [
+   {
+-    title: 'A 150-year-old legacy shawarma recipe',
+-    text: 'Our chef inherited his great-grandfather’s shawarma recipe. Today, he pairs its traditional Syrian spices with the bold flavours of Kerala.',
+-    image: legacyChef,
+-    alt: 'Shawarma Daddy chef wearing a red headband in the kitchen',
++    title: 'Our Signature Masala',
++    text: 'Our chef sources spices from around the world and blends them into a masala tailored to Indian tastes.',
++    video: '/hero.mp4',
++    mobileVideo: '/heromb.mp4',
+   },
+   {
+     title: 'Cold storage and quality checks',
+     text: 'Our team stores the chicken in our central cold kitchen and carries out quality checks there.',
+-    tone: 'blue',
+-    icon: 'M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17 21 7M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1',
++    video: '/hero.mp4',
++    mobileVideo: '/heromb.mp4',
+   },
+-  { title: 'Marination', text: 'Fresh chicken rests overnight in yoghurt, garlic, lemon and our own blend of Syrian spices and Kerala masala, so the flavour goes all the way through.', tone: 'yellow', icon: 'M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4' },
+   {
+-    title: 'It all starts in our central kitchen',
+-    text: 'From marinating the chicken to making our signature sauces, we prepare everything in one central kitchen to keep flavour, quality and food safety standards consistent across our outlets.',
+-    tone: 'yellow',
+-    icon: 'M6 3h12v4H6zM7 7v2l-2 3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7l-2-3V7M5 12h14M5 18h14M10 15h4',
++    title: 'Marination',
++    text: 'Fresh chicken rests overnight in yoghurt, garlic, lemon and our own blend of Syrian spices and Kerala masala, so the flavour goes all the way through.',
++    video: '/hero.mp4',
++    mobileVideo: '/heromb.mp4',
+   },
+   {
+     title: 'Our signature in-house special sauce',
+     text: 'We make our garlic sauce in-house. Its creamy texture and punch of garlic balance the smoky edges of the chicken.',
+-    image: specialSauce,
+-    alt: 'Two chicken shawarma wraps with creamy garlic sauce on a wooden board',
++    video: '/hero.mp4',
++    mobileVideo: '/heromb.mp4',
++  },
++  {
++    title: 'Served with love',
++    text: 'Served straight away, wrapped tight and made the way the family has made it for generations.',
++    video: '/hero.mp4',
++    mobileVideo: '/heromb.mp4',
+   },
+-  { title: 'Served with love', text: 'Served straight away, wrapped tight and made the way the family has made it for generations.', tone: 'red', cutout: shami, alt: 'Shami shawarma' },
+ ]
+diff --git a/src/styles/pages/process.css b/src/styles/pages/process.css
+index ad7cd08..5bfaecf 100644
+--- a/src/styles/pages/process.css
++++ b/src/styles/pages/process.css
+@@ -1,157 +1,141 @@
+-/* Process page */
+-
++/* Our Kitchen */
+ .proc-page {
+-  --process-width: 1160px;
++  --gutter: clamp(16px, 4vw, 72px);
++  --top: calc(var(--nav) + env(safe-area-inset-top, 0px));
++  --height: calc(100dvh - var(--top));
+   background: var(--brand-light);
+-  padding: 64px 6vw 96px;
+-}
+-
+-.proc-head {
+-  max-width: var(--process-width);
+-  margin: 0 auto 56px;
+-}
+-
+-.proc-head .kicker {
+-  color: var(--red);
+-}
+-
+-.proc-head h1 {
+-  color: var(--red);
+-  font-size: clamp(3.4rem,9vw,6rem);
+-  margin: 10px 0 14px;
+-}
+-
+-.proc-head p:last-child {
+-  max-width: 34em;
+-}
+-
+-.proc-video {
+-  max-width: var(--process-width);
+-  aspect-ratio: 16 / 9;
+-  margin: 0 auto 56px;
+-  border-radius: 14px;
+-  overflow: hidden;
+-  background: var(--ink);
++  padding-bottom: 48px;
++  text-align: center;
+ }
+ 
+-.proc-video iframe {
+-  display: block;
+-  width: 100%;
+-  height: 100%;
+-  border: 0;
++.proc-stack {
++  margin-bottom: 32px;
++  isolation: isolate;
+ }
+ 
+-.proc-preview {
+-  height: 100%;
++.proc-head {
++  min-height: var(--height);
+   display: grid;
++  justify-items: center;
+   align-content: center;
+-  gap: 8px;
+-  text-align: center;
++  padding: 24px var(--gutter);
++  background: var(--red);
+   color: var(--brand-light);
+-  background: linear-gradient(#1c0b0699, #1c0b06cc), url("../../assets/stand.webp") center 40% / cover;
+ }
+ 
+-.proc-preview h2 {
+-  font-size: clamp(1.6rem, 7vw, 4rem);
+-  color: var(--yellow);
++.proc-head h1 {
++  max-width: 11em;
++  margin: clamp(16px, 3svh, 32px) 0;
++  font-size: clamp(3rem, min(12vw, 17svh), 10rem);
++  line-height: .98;
++  text-transform: uppercase;
++  text-wrap: balance;
++}
++
++.proc-head p:last-child,
++.proc-card p {
++  max-width: 42em;
++  margin-inline: auto;
++  font-size: clamp(1rem, 1.35vw, 1.2rem);
++  line-height: 1.5;
++  text-wrap: pretty;
+ }
+ 
+-.proc-page ul {
++.proc-story {
+   list-style: none;
+-  max-width: var(--process-width);
+-  margin: 0 auto 56px;
+-  display: grid;
+-  gap: 64px;
+ }
+ 
+-.proc-page li {
+-  display: grid;
+-  gap: 24px;
+-  align-items: center;
++.proc-card {
++  --pad: clamp(20px, 4svh, 44px);
++  padding: var(--pad) var(--gutter);
++  background: var(--brand-light);
+ }
+ 
+-.proc-text h2 {
+-  font: 400 clamp(1.7rem,3.4vw,2.3rem)/1.05 Norwester,Impact,sans-serif;
+-  color: var(--red);
++.proc-card h2 {
++  max-width: 22em;
++  margin-inline: auto;
++  font-size: clamp(1.65rem, min(4vw, 6svh), 3.5rem);
++  line-height: 1.05;
+   text-transform: uppercase;
+-  letter-spacing: .04em;
+-  margin: 4px 0 12px;
++  text-wrap: balance;
+ }
+ 
+-.proc-text p {
+-  max-width: 30em;
++.proc-card p {
++  margin-block: 12px 20px;
+ }
+ 
+-.proc-img {
++.proc-card video {
++  display: block;
+   width: 100%;
+-  min-width: 0;
+-  aspect-ratio: 4/3;
+-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+-  border-radius: 14px;
+-  overflow: hidden;
+-  display: grid;
+-  place-items: center;
+-}
+-
+-.proc-img.yellow {
+-  background: var(--yellow);
++  max-height: var(--screen);
++  object-fit: cover;
++  background: var(--ink);
++  pointer-events: none;
+ }
+ 
+-.proc-img.red {
+-  background: var(--red);
+-}
++@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
++  .proc-head,
++  .proc-card {
++    position: sticky;
++    top: var(--top);
++  }
+ 
+-.proc-img.blue {
+-  background: #2f3469;
+-}
++  .proc-story li {
++    /* The incoming card covers the previous one before it unpins. */
++    height: calc(2 * var(--height) + 115svh);
++    margin-bottom: calc(-1 * var(--height));
++  }
+ 
+-.proc-img svg {
+-  width: 38%;
+-  fill: none;
+-  stroke: var(--brand-light);
+-  stroke-width: 1;
+-  stroke-linecap: round;
+-  stroke-linejoin: round;
+-}
++  .proc-story li:last-child {
++    height: calc(var(--height) + 115svh);
++    margin-bottom: 0;
++  }
+ 
+-.proc-img.yellow svg {
+-  stroke: var(--red);
+-}
++  .proc-card {
++    display: grid;
++    grid-template-rows: auto auto minmax(0, 1fr);
++    height: var(--height);
++    overflow: clip;
++    box-shadow: 0 -10px 36px rgb(28 11 6 / 14%);
++  }
+ 
+-.proc-img .photo-fill {
+-  width: 100%;
+-  height: 100%;
+-  object-fit: cover;
+-  object-position: center 30%;
+-}
++  .proc-card h2 {
++    width: 65%;
++    transform: translateY(calc((var(--height) / 2 - var(--pad) - 50%) * var(--center, 1)))
++      scale(calc(1 + .52 * var(--center, 1)));
++  }
+ 
+-.proc-img .cutout {
+-  width: 82%;
+-  filter: drop-shadow(0 12px 14px rgba(0,0,0,.35));
+-}
++  .proc-card p {
++    opacity: var(--copy, 0);
++    transform: translateY(calc(16px * (1 - var(--copy, 0))));
++  }
+ 
+-.proc-page .back {
+-  margin: 0 auto;
++  .proc-card video {
++    height: 100%;
++    min-height: 0;
++    max-height: none;
++    transform: translateY(calc((100% + var(--pad)) * (1 - var(--reveal, 0))));
++    opacity: var(--reveal, 0);
++  }
+ }
+ 
+-@media(max-width:860px) {
+-  .proc-img {
+-    width: calc(100% + 6vw);
+-    margin-inline: -3vw;
++@media (max-height: 620px) {
++  .proc-card {
++    --pad: 12px;
+   }
+-}
+ 
+-@media(min-width:861px) {
+-  .proc-page li {
+-    grid-template-columns: 1fr 1.2fr;
+-    gap: 64px;
++  .proc-card h2 {
++    font-size: clamp(1.15rem, 4svh, 1.5rem);
+   }
+ 
+-  .proc-page li.flip {
+-    grid-template-columns: 1.2fr 1fr;
++  .proc-card p,
++  .proc-head p:last-child {
++    margin-block: 8px 12px;
++    font-size: .9rem;
++    line-height: 1.3;
+   }
+ 
+-  .proc-page li.flip .proc-img {
+-    order: -1;
++  .proc-head h1 {
++    font-size: min(9vw, 12svh);
+   }
+ }

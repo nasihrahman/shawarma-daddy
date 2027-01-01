@@ -19,7 +19,7 @@
 }
 
 .loc-page {
-  background: #fff6d6;
+  background: var(--brand-light);
   padding: 56px 6vw 88px;
 }
 

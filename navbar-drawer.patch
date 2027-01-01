@@ -1,0 +1,283 @@
+diff --git a/src/components/Navbar.jsx b/src/components/Navbar.jsx
+index b08b13f..088c442 100644
+--- a/src/components/Navbar.jsx
++++ b/src/components/Navbar.jsx
+@@ -22,6 +22,20 @@ export default function Navbar() {
+   const [open, setOpen] = useState(false)
+   const [past, setPast] = useState(false)
+   const nav = useRef(null)
++  const drawer = useRef(null)
++  useEffect(() => {
++    drawer.current.close()
++  }, [pathname])
++
++  useEffect(() => {
++    const desktop = window.matchMedia('(min-width: 1001px)')
++    const closeOnDesktop = event => {
++      if (event.matches) drawer.current.close()
++    }
++    desktop.addEventListener('change', closeOnDesktop)
++    return () => desktop.removeEventListener('change', closeOnDesktop)
++  }, [])
++
+   // On the home page the nav floats over the hero and gets its background after the hero.
+   useEffect(() => {
+     if (!home) return
+@@ -37,11 +51,19 @@ export default function Navbar() {
+     }
+   }, [home])
+   const overHero = home && !past
+-  const cls = [open && 'open', home && 'home', overHero && 'over-hero'].filter(Boolean).join(' ')
+-  const orderLink = <Link className="nav-order" href="/locations" onClick={() => setOpen(false)}>Order Now</Link>
++  const cls = [home && 'home', overHero && 'over-hero'].filter(Boolean).join(' ')
++  const closeMenu = () => drawer.current.close()
++  const orderLink = <Link className="nav-order" href="/locations" onClick={closeMenu}>Order Now</Link>
++  const navigationLinks = links.map(([label, to]) => (
++    <li key={to}>
++      <Link href={to} aria-current={pathname === to ? 'page' : undefined} onClick={closeMenu}>
++        {label}
++      </Link>
++    </li>
++  ))
+   return (
+     <nav ref={nav} className={cls}>
+-      <Link className="logo" onClick={() => setOpen(false)} href="/" aria-label="Shawarma Daddy home">
++      <Link className="logo" href="/" aria-label="Shawarma Daddy home">
+         <span className="logo-layer">
+           <img className="mark logo-standard" src={logo.src} width={logo.width} height={logo.height} alt="" />
+           {home && <img className="mark logo-hero" src={heroLogo.src} width={heroLogo.width} height={heroLogo.height} alt="" />}
+@@ -51,18 +73,43 @@ export default function Navbar() {
+           {home && <img className="word logo-hero" src={heroWordmark.src} width={heroWordmark.width} height={heroWordmark.height} alt="" />}
+         </span>
+       </Link>
+-      <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
+-      <ul>
+-        {links.map(([label, to]) => (
+-          <li key={to}>
+-            <Link href={to} aria-current={pathname === to ? 'page' : undefined} onClick={() => setOpen(false)}>
+-              {label}
+-            </Link>
+-          </li>
+-        ))}
++      <button
++        type="button"
++        className="menu"
++        aria-label="Open menu"
++        aria-haspopup="dialog"
++        aria-controls="site-menu"
++        aria-expanded={open}
++        onClick={() => {
++          drawer.current.showModal()
++          setOpen(true)
++        }}
++      >
++        ☰
++      </button>
++      <ul className="nav-links">
++        {navigationLinks}
+         {!home && <li>{orderLink}</li>}
+       </ul>
+       {home && <div className="home-order" inert={!past}>{orderLink}</div>}
++      <dialog
++        ref={drawer}
++        id="site-menu"
++        className="nav-drawer"
++        aria-label="Site menu"
++        onClose={event => setOpen(event.currentTarget.open)}
++        onClick={event => {
++          if (event.target === event.currentTarget) closeMenu()
++        }}
++      >
++        <div className="nav-drawer-panel">
++          <button type="button" className="nav-drawer-close" aria-label="Close menu" onClick={closeMenu}>×</button>
++          <ul>
++            {navigationLinks}
++            <li>{orderLink}</li>
++          </ul>
++        </div>
++      </dialog>
+     </nav>
+   )
+ }
+diff --git a/src/styles/header.css b/src/styles/header.css
+index 2670850..52d64ac 100644
+--- a/src/styles/header.css
++++ b/src/styles/header.css
+@@ -46,11 +46,11 @@ nav {
+ }
+ 
+ .logo-hero,
+-nav.over-hero:not(.open) .logo-standard {
++nav.over-hero .logo-standard {
+   opacity: 0;
+ }
+ 
+-nav.over-hero:not(.open) .logo-hero {
++nav.over-hero .logo-hero {
+   opacity: 1;
+ }
+ 
+@@ -65,17 +65,18 @@ nav.home {
+   transition: background .25s, color .25s, box-shadow .25s;
+ }
+ 
+-nav.over-hero:not(.open) {
++nav.over-hero {
+   background: transparent;
+   color: var(--brand-light);
+   box-shadow: none;
+ }
+ 
+-nav.over-hero:not(.open) :is(a, .menu) {
++nav.over-hero > :is(a, .menu),
++nav.over-hero .nav-links a {
+   text-shadow: 0 1px 10px rgba(0,0,0,.7);
+ }
+ 
+-nav.home ul {
++nav.home .nav-links {
+   margin-left: auto;
+   min-height: calc(2.04em + 4px);
+ }
+@@ -154,15 +155,8 @@ nav a[aria-current="page"] {
+     display: block;
+   }
+ 
+-  nav ul {
++  .nav-links {
+     display: none;
+-    width: 100%;
+-    flex-direction: column;
+-    align-items: flex-end;
+-    text-align: right;
+-    gap: 15px;
+-    padding-top: 21px;
+-    font-size: 1.4rem;
+   }
+ 
+   :root {
+@@ -177,23 +171,8 @@ nav a[aria-current="page"] {
+     height: 42px;
+   }
+ 
+-  nav.open ul {
+-    display: flex;
+-  }
+-
+   nav.home .menu { order: 1; }
+ 
+-  nav.home ul {
+-    position: absolute;
+-    top: 100%;
+-    left: 0;
+-    padding: 16px clamp(12px,2vw,28px) 24px;
+-    max-height: var(--screen);
+-    overflow-y: auto;
+-    background: var(--brand-light);
+-    box-shadow: var(--nav-shadow);
+-  }
+-
+   nav.home .home-order {
+     margin-left: auto;
+     font-size: 1rem;
+@@ -202,6 +181,100 @@ nav a[aria-current="page"] {
+ 
+ }
+ 
++html:has(.nav-drawer:modal) {
++  overflow: hidden;
++}
++
++.nav-drawer {
++  position: fixed;
++  inset: 0;
++  width: 100%;
++  height: 100%;
++  max-width: none;
++  max-height: none;
++  border: 0;
++  background: transparent;
++  overflow: hidden;
++}
++
++.nav-drawer::backdrop {
++  background: rgb(28 11 6 / 62%);
++}
++
++.nav-drawer-panel {
++  width: min(86vw, 350px);
++  height: 100%;
++  padding: calc(16px + env(safe-area-inset-top, 0px))
++    22px calc(24px + env(safe-area-inset-bottom, 0px))
++    max(22px, env(safe-area-inset-left, 0px));
++  overflow: auto;
++  overscroll-behavior: contain;
++  background: var(--brand-light);
++  color: var(--ink);
++  border-inline-end: 4px solid var(--red);
++}
++
++.nav-drawer-close {
++  display: block;
++  margin-inline-start: auto;
++  background: var(--red);
++  color: var(--brand-light);
++  font-size: 1.65rem;
++  line-height: 1;
++}
++
++.nav-drawer ul {
++  flex-direction: column;
++  align-items: flex-start;
++  gap: 12px;
++  margin-top: 22px;
++  font-size: 1.4rem;
++}
++
++.nav-drawer a {
++  display: block;
++  padding-block: .55em;
++}
++
++.nav-drawer a[aria-current="page"] {
++  color: var(--red);
++}
++
++@media (prefers-reduced-motion: no-preference) {
++  .nav-drawer {
++    transition: display 380ms allow-discrete, overlay 380ms allow-discrete;
++  }
++
++  .nav-drawer::backdrop {
++    transform: translateX(-100%);
++    transition: transform 270ms cubic-bezier(.2,.7,.2,1) 100ms,
++      display 380ms allow-discrete, overlay 380ms allow-discrete;
++  }
++
++  .nav-drawer-panel {
++    transform: translateX(-100%);
++    transition: transform 230ms cubic-bezier(.2,.7,.2,1);
++  }
++
++  .nav-drawer[open]::backdrop {
++    transform: translateX(0);
++    transition-delay: 0ms;
++  }
++
++  .nav-drawer[open] .nav-drawer-panel {
++    transform: translateX(0);
++    transition-duration: 280ms;
++    transition-delay: 100ms;
++  }
++
++  @starting-style {
++    .nav-drawer[open]::backdrop,
++    .nav-drawer[open] .nav-drawer-panel {
++      transform: translateX(-100%);
++    }
++  }
++}
++
+ @media(max-width:360px) {
+   nav.home .logo .mark { height: 44px; }
+   nav.home .logo .word { height: 34px; }

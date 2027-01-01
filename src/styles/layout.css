@@ -1,22 +1,3 @@
-/* Route content remounts on navigation. Menu and Locations have separate headers. */
-@media (prefers-reduced-motion: no-preference) {
-  #root > :is(header, main) {
-    animation: page-enter 250ms ease-out;
-  }
-
-  @keyframes page-enter {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
