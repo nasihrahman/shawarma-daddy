@@ -1,141 +1,94 @@
-/* Form pages */
+/* Franchise page */
 
-.form-page {
-  --bg: #2f3469;
-  position: relative;
-  color: var(--brand-light);
-  padding: clamp(36px, 5vw, 72px) 5vw 104px;
-  background: radial-gradient(color-mix(in srgb, var(--brand-light) 6.5%, transparent) 1.3px, transparent 1.5px) 0 0/18px 18px var(--bg);
+.franchise-page {
+  background: var(--brand-light);
+  padding: clamp(36px, 6vw, 88px) 5vw clamp(48px, 7vw, 96px);
 }
 
-.form-page.charcoal {
-  --bg: #231f20;
-}
-
-.form-page::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 36px;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='36'%20viewBox='0%200%20160%2036'%3E%3Cpath%20fill='%23ffc400'%20d='M0%2036H160V18C133%200%20107%200%2080%2018C53%2036%2027%2036%200%2018Z'/%3E%3C/svg%3E") 0 100%/160px 36px repeat-x;
-}
-
-.form-grid {
+.franchise-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  gap: clamp(28px, 4vw, 48px);
   max-width: 660px;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
-.form-intro .kicker {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-}
-
-.form-intro .kicker::before {
-  content: "";
-  width: 32px;
-  height: 3px;
-  background: var(--red);
-}
-
-.form-intro h1 {
-  color: var(--yellow);
-  font-size: clamp(2.7rem, 7vw, 5rem);
-  margin: 18px 0;
+.franchise-intro h1 {
+  max-width: 12ch;
+  margin-bottom: 16px;
+  color: var(--red);
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
   text-wrap: balance;
 }
 
-.form-intro .lead {
-  color: white;
-  max-width: 38ch;
-  line-height: 1.6;
-}
-
-.perks {
-  list-style: none;
-  display: grid;
-  gap: 24px;
-}
-
-.perks li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.perks svg {
-  width: 48px;
-  height: 48px;
-  padding: 11px;
-  border-radius: 50%;
-  background: var(--yellow);
-  fill: none;
-  stroke: var(--red);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.perks strong {
-  display: block;
-  font: 400 1.4rem/1.1 Norwester,Impact,sans-serif;
-  color: var(--yellow);
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
-
-.perks li > span {
-  font-size: .95rem;
-  color: #f5f3f2;
+.franchise-intro p {
+  max-width: 42ch;
   line-height: 1.55;
 }
 
-.perks strong {
-  margin-bottom: 5px;
-}
-
-.form-card {
-  background: #fff;
-  color: #262326;
-  border-radius: 20px;
-  box-shadow: 0 16px 48px rgba(0,0,0,.18);
-  padding: clamp(20px, 3vw, 38px);
+.franchise-form {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 38px);
+  border: 1px solid #ded6cf;
+  border-radius: 6px;
+  background: white;
 }
 
 .form-heading {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  margin-bottom: 24px;
   padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #e6e4e3;
+  border-bottom: 1px solid #ded6cf;
 }
 
-.form-heading svg,
-.submit svg {
-  flex: none;
-  width: 32px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.form-heading p {
+  color: #5f514a;
+  font-size: .94rem;
+  line-height: 1.55;
+  max-width: 45ch;
+  margin-top: 10px;
 }
 
-.form-heading svg {
-  color: var(--red);
+.franchise-form h2 {
+  color: var(--ink);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
 }
 
-.form-card h2 {
-  font-size: clamp(1.65rem, 3vw, 2.2rem);
-  color: inherit;
+.franchise-storefront img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.franchise-storefront figcaption {
+  color: #5f514a;
+  font-size: .8rem;
+  margin-top: 6px;
+}
+
+.franchise-form .field :is(input, select, textarea),
+.franchise-form .submit {
+  border-radius: 4px;
+}
+
+.franchise-form .submit:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (min-width: 960px) {
+  .franchise-grid {
+    max-width: 1160px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(36px, 6vw, 88px);
+    row-gap: 28px;
+    align-items: start;
+  }
+
+  .franchise-form {
+    grid-area: 1 / 2 / span 2;
+  }
 }
 
 .field {
@@ -235,7 +188,13 @@
 }
 
 .submit svg {
+  flex: none;
   width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .submit:hover:not(:disabled) {
@@ -274,24 +233,6 @@
 @media(min-width: 600px) {
   .two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(min-width: 960px) {
-  .form-grid {
-    max-width: 1160px;
-    grid-template-columns: minmax(0, 1fr) minmax(500px, 1.25fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 6%;
-    align-items: start;
-  }
-
-  .form-card {
-    grid-area: 1 / 2 / span 2;
-  }
-
-  .form-intro h1 {
-    font-size: clamp(3.5rem, 5.6vw, 5rem);
   }
 }
 

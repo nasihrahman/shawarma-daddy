@@ -18,7 +18,7 @@ export const instagram = {
 import maria from './assets/maria.webp'
 import shami from './assets/shami.webp'
 export const classics = {
-  kicker: 'Shawarma Daddy’s',
+  kicker: 'New Launch',
   title: 'Maria & Shami',
   // tagline: 'Two legends. One wrap.',
   dishes: [
@@ -28,11 +28,11 @@ export const classics = {
 }
 
 // "How we make our shawarmas special" section. Edit the wording here.
-import stand from './assets/stand.png'
+import stand from './assets/stand-grill.webp'
 export const special = {
   outline: 'Shawarma Made with Passion',
   title: 'The Shawarma Daddy way',
   // sub: 'Slow-roasted, hand-carved, rolled fresh',
-  text: 'Our chef inherited a 150-year-old shawarma recipe that his great-grandfather passed down through the family. Today, he blends the Syrian spices of that recipe with Kerala masala to marinate the chicken. We stack it by hand, slow-roast it over live fire and carve it to order, then wrap it in warm flatbread with our signature garlic sauce.',
+  text: 'Our chef blends spices from around the world into a signature masala tailored to Indian tastes. We carefully time the marinade, slow-roast the chicken over live fire and carve it to order. We finish each shawarma with our signature sauce, made in our central kitchen for a consistent taste at every outlet.',
   image: stand,
 }

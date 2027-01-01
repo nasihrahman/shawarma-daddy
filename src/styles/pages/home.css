@@ -518,7 +518,7 @@ figcaption span {
 
 .special-photo {
   position: relative;
-  width: min(78%,380px);
+  width: min(88%,420px);
   justify-self: center;
 }
 
@@ -599,11 +599,11 @@ figcaption span {
 @media(min-width:861px) {
   .special-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 96px;
+    gap: clamp(48px, 7vw, 80px);
   }
 
   .special-photo {
     justify-self: start;
-    width: min(100%,420px);
+    width: 100%;
   }
 }

@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
+import franchiseStorefront from '../assets/edp.webp'
 import { locations } from '../locations'
 import { submitForm } from '../api'
 
@@ -39,12 +41,14 @@ function SubmissionForm({ kind, heading, submitLabel, children }) {
   if (state.status === 'done') {
     return (
       <div className="thanks" role="status">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7 12.5l3.3 3.3L17 9" /></svg>
-        <h2>{kind === 'complaint' ? 'Demo complete' : 'Thank you'}</h2>
+        {kind === 'complaint' && (
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7 12.5l3.3 3.3L17 9" /></svg>
+        )}
+        <h2>Demo complete</h2>
         {kind === 'complaint' ? (
           <p>This form is a demo. For help with your order, call the outlet directly.</p>
         ) : (
-          <p>We have received your enquiry and our team will be in touch soon.</p>
+          <p>This form is a preview. Enquiry delivery is currently disabled.</p>
         )}
         <Link className="btn" href="/">Back to home</Link>
       </div>
@@ -58,7 +62,9 @@ function SubmissionForm({ kind, heading, submitLabel, children }) {
       {state.status === 'error' && <p className="err" role="alert">Something went wrong. Please try again.</p>}
       <button className="submit" type="submit" disabled={state.status === 'busy'}>
         {state.status === 'busy' ? 'Sending…' : submitLabel}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        {kind === 'complaint' && (
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        )}
       </button>
     </form>
   )
@@ -87,30 +93,24 @@ export function ComplaintForm() {
   )
 }
 
-const perks = [
-  ['Proven recipes', 'The same Maria, Shami and classic shawarmas, made the Daddy way.', 'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z'],
-  ['Training and support', 'We train your team and stay with you after opening.', 'M4 20v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
-  ['Brand and marketing', 'A loved brand, ready-made launch material and ongoing campaigns.', 'M3 11v3h3l7 4V7L6 11zM17 9a4 4 0 0 1 0 6'],
-]
-
 function FranchiseLayout({ children }) {
   return (
-    <main className="form-page charcoal">
-      <div className="form-grid">
-        <div className="form-intro">
-          <p className="kicker">Grow with us</p>
+    <main className="franchise-page">
+      <div className="franchise-grid">
+        <header className="franchise-intro">
           <h1>Own a Shawarma Daddy</h1>
-          <p className="lead">Tell us about yourself and our franchise team will get in touch.</p>
-        </div>
-        <div className="form-card">{children}</div>
-        <ul className="perks">
-          {perks.map(([title, description, path]) => (
-            <li key={title}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
-              <span><strong>{title}</strong>{description}</span>
-            </li>
-          ))}
-        </ul>
+          <p>Open a franchise with our signature menu, team training and support from launch onward.</p>
+        </header>
+        <div className="franchise-form">{children}</div>
+        <figure className="franchise-storefront">
+          <Image
+            src={franchiseStorefront}
+            alt="The Shawarma Daddy storefront in Edappally"
+            sizes="(max-width: 599px) 90vw, (max-width: 959px) 660px, 38vw"
+            loading="lazy"
+          />
+          <figcaption>Shawarma Daddy, Edappally</figcaption>
+        </figure>
       </div>
     </main>
   )
@@ -128,10 +128,8 @@ function FranchiseForm() {
   return (
     <SubmissionForm kind="franchise" submitLabel="Send enquiry" heading={
       <header className="form-heading">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 11v10h16V11M4 3h16l2 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 8l1-5m4 5V3m5 5-1-5M9 21v-7h6v7" />
-        </svg>
         <h2>Franchise enquiry</h2>
+        <p>Share your contact details and preferred location.</p>
       </header>
     }>
       <div className="two">

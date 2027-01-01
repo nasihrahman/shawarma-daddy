@@ -158,10 +158,10 @@ index 1c02ee8..2f9815f 100644
      </main>
    )
 diff --git a/src/process.js b/src/process.js
-index cbe228e..8ad8b09 100644
+index cbe228e..730b721 100644
 --- a/src/process.js
 +++ b/src/process.js
-@@ -1,58 +1,33 @@
+@@ -1,58 +1,32 @@
 -import shami from './assets/shami.webp'
 -import legacyChef from './assets/legacy-chef.webp'
 -import specialSauce from './assets/special-sauce.webp'
@@ -201,16 +201,16 @@ index cbe228e..8ad8b09 100644
 -    alt: 'Shawarma Daddy chef wearing a red headband in the kitchen',
 +    title: 'Our Signature Masala',
 +    text: 'Our chef sources spices from around the world and blends them into a masala tailored to Indian tastes.',
-+    video: '/hero.mp4',
-+    mobileVideo: '/heromb.mp4',
++    video: '/step1.mp4',
    },
    {
      title: 'Cold storage and quality checks',
-     text: 'Our team stores the chicken in our central cold kitchen and carries out quality checks there.',
+-    text: 'Our team stores the chicken in our central cold kitchen and carries out quality checks there.',
 -    tone: 'blue',
 -    icon: 'M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17 21 7M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1',
-+    video: '/hero.mp4',
-+    mobileVideo: '/heromb.mp4',
++    text: 'We check our chicken and other raw ingredients at every stage, from receiving through preparation. We reject anything that falls short of our quality standards and keep ingredients that require refrigeration in our central cold storage.',
++    video: '/step2.mp4',
++    mobileVideo: '/step2.mp4',
    },
 -  { title: 'Marination', text: 'Fresh chicken rests overnight in yoghurt, garlic, lemon and our own blend of Syrian spices and Kerala masala, so the flavour goes all the way through.', tone: 'yellow', icon: 'M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4' },
    {
@@ -219,21 +219,22 @@ index cbe228e..8ad8b09 100644
 -    tone: 'yellow',
 -    icon: 'M6 3h12v4H6zM7 7v2l-2 3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7l-2-3V7M5 12h14M5 18h14M10 15h4',
 +    title: 'Marination',
-+    text: 'Fresh chicken rests overnight in yoghurt, garlic, lemon and our own blend of Syrian spices and Kerala masala, so the flavour goes all the way through.',
-+    video: '/hero.mp4',
-+    mobileVideo: '/heromb.mp4',
++    text: 'We marinate the chicken in our chef’s signature masala and carefully time each batch so the flavour comes through in every bite.',
++    video: '/marination.mp4',
++    mobileVideo: '/marination.mp4',
    },
    {
      title: 'Our signature in-house special sauce',
-     text: 'We make our garlic sauce in-house. Its creamy texture and punch of garlic balance the smoky edges of the chicken.',
+-    text: 'We make our garlic sauce in-house. Its creamy texture and punch of garlic balance the smoky edges of the chicken.',
 -    image: specialSauce,
 -    alt: 'Two chicken shawarma wraps with creamy garlic sauce on a wooden board',
-+    video: '/hero.mp4',
-+    mobileVideo: '/heromb.mp4',
++    text: 'Our chef developed the recipes for our signature sauce and mayonnaise. We make both in-house at our central kitchen so they taste the same at every outlet.',
++    video: '/sauce.mp4',
++    mobileVideo: '/sauce.mp4',
 +  },
 +  {
 +    title: 'Served with love',
-+    text: 'Served straight away, wrapped tight and made the way the family has made it for generations.',
++    text: 'At every outlet, our trained staff follow the same steps to prepare each shawarma, so you get the same taste and quality every time.',
 +    video: '/hero.mp4',
 +    mobileVideo: '/heromb.mp4',
    },

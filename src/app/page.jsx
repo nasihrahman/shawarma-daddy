@@ -39,7 +39,7 @@ const Special = () => (
         <span className="dot dot-grey" aria-hidden="true" />
         <span className="dot dot-red" aria-hidden="true" />
         <span className="dot dot-wine" aria-hidden="true" />
-        <Image sizes="420px" src={special.image} alt="Shawarma being prepared over live fire" loading="lazy" />
+        <Image sizes="(max-width: 540px) 78vw, (max-width: 860px) 420px, (max-width: 1136px) 41vw, 460px" src={special.image} alt="Shawarma being prepared over live fire" loading="lazy" />
       </div>
       <div className="special-text">
         <h3>{special.title}</h3>
