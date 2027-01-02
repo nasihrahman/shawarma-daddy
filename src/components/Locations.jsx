@@ -1,13 +1,11 @@
 import { locations, outletMapUrl, outletPhoneUrl } from '../locations'
-import maria from '../assets/maria.webp'
-import shami from '../assets/shami.webp'
+import storefront from '../assets/storefront.gif'
 
 export default function Locations() {
   return (
     <>
       <header className="loc-hero">
-        <img src={maria.src} alt="" />
-        <img src={shami.src} alt="" />
+        <img src={storefront.src} width={storefront.width} height={storefront.height} alt="Shawarma Daddy storefront" />
       </header>
       <main className="loc-page">
         <h1>Locations</h1>
