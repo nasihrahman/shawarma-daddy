@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import { locations, outletMapUrl, outletPhoneUrl } from '../locations'
+import OutletPhoto from './OutletPhoto'
 import storefront from '../assets/storefront.gif'
 
 export default function Locations() {
@@ -12,22 +14,16 @@ export default function Locations() {
         <ul>
           {locations.map(l => (
             <li key={l.name}>
-              <div className={`loc-img ${l.tone}`}>
-                <img
-                  className="loc-outlet-photo"
-                  src={l.photo.src}
-                  alt={l.photoAlt ?? ''}
-                  style={l.photoPosition ? { objectPosition: l.photoPosition } : undefined}
-                  loading="lazy"
-                />
-              </div>
-              <h2>{l.name}</h2>
+              <Link className="loc-link" href={l.path}>
+                <OutletPhoto outlet={l} />
+                <h2>{l.name} <span>View outlet <span aria-hidden="true">→</span></span></h2>
+              </Link>
               <div className="loc-row">
                 <address>{l.lines.map(line => <span key={line}>{line}</span>)}</address>
                 <a className="map" href={outletMapUrl(l)} target="_blank" rel="noopener noreferrer">Map</a>
               </div>
               <a className="tel" href={outletPhoneUrl(l)}>{l.phone}</a>
-              {l.hours && <p className="hours">{l.hours}</p>}
+              <p className="hours">{l.hours}</p>
             </li>
           ))}
         </ul>

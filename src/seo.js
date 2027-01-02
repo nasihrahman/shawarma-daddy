@@ -2,6 +2,7 @@ import portrait from './assets/about-chef.webp'
 ﻿import logo from './assets/logo.webp'
 import wraps from './assets/special-sauce.webp'
 import chef from './assets/legacy-chef.webp'
+import { locations, outletMapUrl } from './locations'
 
 export const site = new URL(process.env.SITE_URL || 'https://shawarmadaddy.in')
 const brand = 'Shawarma Daddy'
@@ -37,8 +38,7 @@ const pages = {
   '/locations': {
     tabTitle: 'Locations',
     title: 'Outlet Locations | Shawarma Daddy',
-    description: 'Find Shawarma Daddy outlets, phone numbers and directions.',
-    noIndex: true,
+    description: 'Find Shawarma Daddy in Kakkanad, Edappally, Aluva and MG Road. Check opening hours, call an outlet or get directions.',
   },
   '/franchise': {
     tabTitle: 'Franchise',
@@ -52,22 +52,32 @@ const pages = {
   },
 }
 
-export const publicPaths = Object.keys(pages).filter(path => !pages[path].noIndex)
+for (const outlet of locations) {
+  pages[outlet.path] = {
+    tabTitle: `Shawarma in ${outlet.locality}`,
+    title: `${brand} | ${outlet.locality}`,
+    description: `Visit ${brand} at ${outlet.street}, ${outlet.locality}. ${outlet.hours}. View the menu, call the outlet or get directions.`,
+    photo: outlet.photo,
+    photoAlt: outlet.photoAlt,
+  }
+}
+
+export const publicPaths = Object.keys(pages)
 
 export function pageMetadata(path) {
-  const { tabTitle, title, description, photo = wraps, noIndex } = pages[path]
+  const { tabTitle, title, description, photo = wraps, photoAlt } = pages[path]
   const url = new URL(path, site).href
   const image = {
     url: new URL(photo.src, site).href,
     width: photo.width,
     height: photo.height,
-    alt: photo === wraps ? 'Chicken shawarma wraps with garlic sauce' : 'Shawarma Daddy chef',
+    alt: photoAlt ?? (photo === wraps ? 'Chicken shawarma wraps with garlic sauce' : 'Shawarma Daddy chef'),
   }
   return {
     title: `${tabTitle} : ${brand}`,
     description,
     alternates: { canonical: url },
-    robots: { index: !preview && !noIndex, follow: true },
+    robots: { index: !preview, follow: true },
     openGraph: { type: 'website', siteName: brand, locale: 'en_IN', title, description, url, images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
@@ -80,4 +90,33 @@ export const business = {
   url: site.href,
   logo: new URL(logo.src, site).href,
   description: pages['/'].description,
+}
+
+export function restaurantSchema(outlet) {
+  const time = hour => `${String(hour).padStart(2, '0')}:00`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Restaurant',
+    name: `${brand} ${outlet.name}`,
+    url: new URL(outlet.path, site).href,
+    image: new URL(outlet.photo.src, site).href,
+    telephone: outlet.phone.replace(/\s/g, ''),
+    hasMap: outletMapUrl(outlet),
+    hasMenu: new URL('/menu', site).href,
+    servesCuisine: ['Syrian', 'Kerala'],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: outlet.street,
+      addressLocality: outlet.locality,
+      addressRegion: 'Kerala',
+      postalCode: outlet.postalCode,
+      addressCountry: 'IN',
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: time(outlet.opens),
+      closes: time(outlet.closes),
+    },
+  }
 }

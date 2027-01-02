@@ -13,7 +13,7 @@ The canonical domain is https://shawarmadaddy.in. To change it, set `SITE_URL` b
 ## Content and search
 
 - Edit route metadata, social images and indexing rules in `src/seo.js`. The sitemap and robots file are generated at build time.
-- Replace sample outlets in `src/locations.js` before removing the locations page's `noIndex` flag.
+- Edit outlet addresses, photos and daily hours in `src/locations.js`. Use 24-hour integers for `opens` and `closes` (0 is midnight). Rebuild to refresh the outlet pages, restaurant metadata and sitemap.
 - The forms in `src/api.js` still use a demo handler.
 - Page content lives under `src/app` and `src/components`. Shared CSS and page styles are under `src/styles`.
 

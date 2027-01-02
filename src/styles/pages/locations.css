@@ -34,7 +34,30 @@
   margin: 0 auto;
 }
 
+.loc-link {
+  display: block;
+}
+
+.loc-link h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loc-link h2 > span {
+  font-size: 1.1rem;
+  color: var(--red);
+}
+
+.loc-link:hover h2, .outlet-back:hover, .outlet-details .tel:hover {
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+
 .loc-img {
+  position: relative;
   aspect-ratio: 3/2;
   border-radius: 16px;
   display: grid;
@@ -54,18 +77,9 @@
   background: #2f3469;
 }
 
-.loc-img img {
-  width: 82%;
-  filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
-}
-
-.loc-img .loc-outlet-photo {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+.loc-outlet-photo {
   object-fit: cover;
   object-position: center 70%;
-  filter: none;
 }
 
 .loc h2,.loc-page h2 {
@@ -121,4 +135,81 @@ address {
   margin-top: 8px;
   color: #6b4a38;
   font-size: .95rem;
+}
+
+.outlet-page {
+  background: var(--brand-light);
+  padding: clamp(24px, 4vw, 60px) 6vw clamp(52px, 7vw, 100px);
+}
+
+.outlet-layout {
+  max-width: 1160px;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  gap: 24px 6%;
+}
+
+.outlet-back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.outlet-details h1 {
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  text-transform: uppercase;
+  color: var(--red);
+  padding-bottom: 20px;
+  border-bottom: 5px solid var(--yellow);
+  margin-bottom: 20px;
+}
+
+.outlet-details h1 span {
+  display: block;
+  color: var(--ink);
+  font-size: 1.4rem;
+  letter-spacing: .06em;
+  margin-bottom: 8px;
+}
+
+.outlet-details .hours {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.outlet-details .tel {
+  width: fit-content;
+}
+
+.outlet-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.outlet-actions a {
+  font-size: 1.2rem;
+  padding: 16px 22px;
+}
+
+.outlet-actions .btn {
+  color: var(--ink);
+}
+
+.outlet-actions .btn:hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+@media (min-width: 861px) {
+  .outlet-layout {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .outlet-layout .loc-img {
+    aspect-ratio: 5/4;
+  }
 }
